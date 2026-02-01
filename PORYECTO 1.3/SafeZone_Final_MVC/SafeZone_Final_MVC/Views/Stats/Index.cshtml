@@ -1,0 +1,136 @@
+@model SafeZone_Final_MVC.Models.StatsViewModel
+
+@{
+    ViewBag.Title = "Estadísticas";
+    string fromVal = Model.From.HasValue ? Model.From.Value.ToString("yyyy-MM-dd") : "";
+    string toVal = Model.To.HasValue ? Model.To.Value.ToString("yyyy-MM-dd") : "";
+}
+
+<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+    <div>
+        <h2 class="sz-title"><i class="fa-solid fa-chart-column"></i> Estadísticas</h2>
+        <p class="sz-subtitle">Gráficos para análisis y toma de decisiones en SafeZone.</p>
+    </div>
+
+    <div>
+        <a class="btn btn-default" href="@Url.Action("Index","Alerts")" data-toggle="tooltip" title="Volver al listado de alertas">
+            <i class="fa-solid fa-arrow-left"></i> Volver
+        </a>
+    </div>
+</div>
+
+<div class="sz-card" style="margin-top:12px;">
+    <h4 style="margin-top:0; font-weight:800;">
+        <i class="fa-solid fa-filter"></i> Filtro por fechas
+    </h4>
+
+    @using (Html.BeginForm("Index", "Stats", FormMethod.Get))
+    {
+        <div class="row">
+            <div class="col-md-3">
+                <label class="sz-muted">Desde</label>
+                <input type="date" name="from" class="form-control" value="@fromVal" />
+            </div>
+
+            <div class="col-md-3">
+                <label class="sz-muted">Hasta</label>
+                <input type="date" name="to" class="form-control" value="@toVal" />
+            </div>
+
+            <div class="col-md-3" style="padding-top:22px;">
+                <button class="btn btn-success" type="submit" style="width:100%;">
+                    <i class="fa-solid fa-check"></i> Aplicar
+                </button>
+            </div>
+
+            <div class="col-md-3" style="padding-top:22px;">
+                <a class="btn btn-default" href="@Url.Action("Index","Stats")" style="width:100%;">
+                    <i class="fa-solid fa-eraser"></i> Limpiar
+                </a>
+            </div>
+        </div>
+    }
+
+    <div style="margin-top:10px;">
+        <span class="badge badge-secondary" data-toggle="tooltip" title="Total de alertas en el rango seleccionado">
+            <i class="fa-solid fa-list"></i> Total: @Model.Total
+        </span>
+    </div>
+</div>
+
+<div class="sz-grid" style="display:grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px;">
+    <div class="sz-card">
+        <h4 style="margin-top:0; font-weight:800;">
+            <i class="fa-solid fa-calendar-days"></i> Alertas por Mes
+        </h4>
+        <canvas id="chartByMonth" height="120"></canvas>
+        <div class="sz-muted" style="margin-top:8px;">Muestra tendencia mensual de reportes.</div>
+    </div>
+
+    <div class="sz-card">
+        <h4 style="margin-top:0; font-weight:800;">
+            <i class="fa-solid fa-location-dot"></i> Top 5 Ubicaciones
+        </h4>
+        <canvas id="chartTopLocations" height="120"></canvas>
+        <div class="sz-muted" style="margin-top:8px;">Zonas con más reportes (para priorización).</div>
+    </div>
+</div>
+
+@section scripts{
+    <script>
+    // Datos desde el modelo (Razor -> JS)
+    const byMonth = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.ByMonth));
+    const topLocs = @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.TopLocations));
+
+    // Si no hay datos, Chart.js igual dibuja vacío sin romper
+    const monthLabels = byMonth.map(x => x.MonthLabel);
+    const monthTotals = byMonth.map(x => x.Total);
+
+    const locLabels = topLocs.map(x => x.Sector);
+    const locTotals = topLocs.map(x => x.Total);
+
+    // 1) Línea: alertas por mes
+    new Chart(document.getElementById('chartByMonth'), {
+        type: 'line',
+        data: {
+            labels: monthLabels,
+            datasets: [{
+                label: 'Alertas',
+                data: monthTotals,
+                tension: 0.25,
+                fill: false
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: true }
+            },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+
+    // 2) Barras: Top 5 ubicaciones
+    new Chart(document.getElementById('chartTopLocations'), {
+        type: 'bar',
+        data: {
+            labels: locLabels,
+            datasets: [{
+                label: 'Alertas',
+                data: locTotals
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: true }
+            },
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+    </script>
+}

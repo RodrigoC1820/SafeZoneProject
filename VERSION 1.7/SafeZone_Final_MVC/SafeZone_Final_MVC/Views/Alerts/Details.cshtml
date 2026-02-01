@@ -1,0 +1,134 @@
+﻿@model SafeZone_Final_MVC.Models.Alerts
+
+@{
+    ViewBag.Title = "Detalle de Alerta";
+
+    var category = Model.AlertCategories != null ? Model.AlertCategories.CategoryName : "—";
+    var status = Model.AlertStatuses != null ? Model.AlertStatuses.StatusName : "—";
+    var location = Model.Locations != null ? Model.Locations.Sector : "—";
+    var reported = Model.Users != null ? Model.Users.FullName : "—";
+
+    // Estado
+    string statusLower = (status ?? "").ToLower();
+    string statusClass = "badge badge-secondary";
+    string statusTip = "Estado actual de la alerta";
+    if (statusLower.Contains("atendida")) { statusClass = "badge badge-success"; statusTip = "Alerta atendida"; }
+    else if (statusLower.Contains("proceso") || statusLower.Contains("pend")) { statusClass = "badge badge-warning"; statusTip = "Alerta en proceso"; }
+
+    // Severidad -> colores + tooltip
+    string sevIconClass;
+    string sevBadgeClass;
+    string sevTip;
+    if (Model.Severity >= 4)
+    {
+        sevIconClass = "sz-sev-high";
+        sevBadgeClass = "sz-badge-sev-high";
+        sevTip = "Severidad ALTA: requiere atención inmediata";
+    }
+    else if (Model.Severity == 3)
+    {
+        sevIconClass = "sz-sev-med";
+        sevBadgeClass = "sz-badge-sev-med";
+        sevTip = "Severidad MEDIA: atención prioritaria";
+    }
+    else
+    {
+        sevIconClass = "sz-sev-low";
+        sevBadgeClass = "sz-badge-sev-low";
+        sevTip = "Severidad BAJA: seguimiento";
+    }
+}
+
+<style>
+    .sz-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 14px;
+    }
+
+    @@media (max-width: 900px) {
+        .sz-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+    <div>
+        <h2 class="sz-title"><i class="fa-solid fa-circle-info"></i> Detalle de Alerta</h2>
+        <p class="sz-subtitle">Información completa del reporte registrado.</p>
+    </div>
+
+    <div>
+        <a class="btn btn-default" href="@Url.Action("Index")" data-toggle="tooltip" title="Volver al listado">
+            <i class="fa-solid fa-arrow-left"></i> Volver
+        </a>
+
+        <a class="btn btn-warning" href="@Url.Action("Edit", new { id = Model.AlertId })" data-toggle="tooltip" title="Editar la alerta">
+            <i class="fa-solid fa-pen"></i> Editar
+        </a>
+
+        <a class="btn btn-danger" href="@Url.Action("Delete", new { id = Model.AlertId })" data-toggle="tooltip" title="Eliminar la alerta">
+            <i class="fa-solid fa-trash"></i> Eliminar
+        </a>
+    </div>
+</div>
+
+@if (TempData["Ok"] != null)
+{
+    <div class="alert alert-success">
+        <i class="fa-solid fa-circle-check"></i> @TempData["Ok"]
+    </div>
+}
+@if (TempData["Err"] != null)
+{
+    <div class="alert alert-danger">
+        <i class="fa-solid fa-triangle-exclamation"></i> @TempData["Err"]
+    </div>
+}
+
+<hr />
+
+<h3 style="margin-top:0; font-weight:800;">
+    <i class="fa-solid fa-file-lines"></i> @Model.Title
+</h3>
+
+<div style="margin-bottom:12px;">
+    <span class="@statusClass" data-toggle="tooltip" title="@statusTip">
+        <i class="fa-solid fa-flag"></i> @status
+    </span>
+
+    <span class="badge @sevBadgeClass" style="margin-left:8px;" data-toggle="tooltip" title="@sevTip">
+        <i class="fa-solid fa-bolt @sevIconClass"></i> Severidad @Model.Severity
+    </span>
+
+    <span class="sz-muted" style="margin-left:10px;">
+        <i class="fa-solid fa-calendar-days"></i> @(Model.OccurredAt?.ToString("dd/MM/yyyy HH:mm") ?? "Sin fecha")
+        &nbsp;|&nbsp; <i class="fa-solid fa-hashtag"></i> @Model.AlertId
+    </span>
+</div>
+
+<div class="sz-grid">
+    <div class="sz-card">
+        <h4 style="margin-top:0; font-weight:800;">
+            <i class="fa-solid fa-clipboard-list"></i> Datos del reporte
+        </h4>
+
+        <p><b><i class="fa-solid fa-tags"></i> Categoría:</b> @category</p>
+        <p><b><i class="fa-solid fa-location-dot"></i> Ubicación:</b> @location</p>
+        <p><b><i class="fa-solid fa-user"></i> Reportado por:</b> @reported</p>
+
+        <div class="alert alert-info" style="margin-top:10px; margin-bottom:0;">
+            <b>Interpretación:</b> 1–2 (baja), 3 (media), 4–5 (alta).
+        </div>
+    </div>
+
+    <div class="sz-card">
+        <h4 style="margin-top:0; font-weight:800;">
+            <i class="fa-solid fa-align-left"></i> Descripción
+        </h4>
+
+        <p style="white-space:pre-wrap;">@(Model.Description ?? "—")</p>
+    </div>
+</div>

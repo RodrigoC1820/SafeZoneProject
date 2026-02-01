@@ -1,0 +1,307 @@
+﻿@using System.Security.Claims
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewBag.Title - SafeZone</title>
+
+    <!-- Bootstrap 5 (si ya lo tienes local, puedes quitar CDN y dejar tu bundle) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <!-- Font Awesome (iconos) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    @Styles.Render("~/Content/css")  @* si usas bundles *@
+    @RenderSection("styles", required: false)
+
+    <style>
+        :root {
+            --sz-bg1: #050a16;
+            --sz-bg2: #0b1630;
+            --sz-card: #0b1326cc;
+            --sz-border: #20315a;
+            --sz-text: #eaf0ff;
+            --sz-muted: #a8b6d6;
+            --sz-accent: #7c3aed; /* morado */
+            --sz-accent2: #22c55e; /* verde */
+            --sz-shadow: 0 12px 40px rgba(0,0,0,.35);
+            --sz-radius: 18px;
+        }
+
+        body {
+            background: radial-gradient(1200px 600px at 12% 8%, rgba(124,58,237,.25), transparent 60%), radial-gradient(900px 500px at 88% 20%, rgba(34,197,94,.15), transparent 55%), linear-gradient(180deg, var(--sz-bg1), var(--sz-bg2));
+            color: var(--sz-text);
+            min-height: 100vh;
+        }
+
+        .sz-app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sz-sidebar {
+            width: 260px;
+            background: rgba(7,12,26,.72);
+            border-right: 1px solid rgba(32,49,90,.65);
+            backdrop-filter: blur(10px);
+            padding: 18px 14px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .sz-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            letter-spacing: .2px;
+            margin: 6px 10px 18px;
+        }
+
+            .sz-brand i {
+                color: var(--sz-accent);
+                font-size: 20px;
+            }
+
+            .sz-brand span {
+                font-size: 18px;
+            }
+
+        .sz-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            margin: 6px 6px;
+            border-radius: 14px;
+            color: var(--sz-text);
+            text-decoration: none;
+            border: 1px solid transparent;
+            transition: transform .15s ease, background .15s ease, border-color .15s ease;
+        }
+
+            .sz-nav a:hover {
+                background: rgba(124,58,237,.12);
+                border-color: rgba(124,58,237,.35);
+                transform: translateY(-1px);
+            }
+
+        .sz-nav i {
+            width: 18px;
+            text-align: center;
+            color: #c9d6ff;
+            opacity: .95;
+        }
+
+        .sz-nav .active {
+            background: rgba(124,58,237,.18);
+            border-color: rgba(124,58,237,.55);
+        }
+
+        /* Main area */
+        .sz-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sz-topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(32,49,90,.55);
+            background: rgba(5,10,22,.35);
+            backdrop-filter: blur(10px);
+        }
+
+        .sz-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(12,19,40,.6);
+            border: 1px solid rgba(32,49,90,.65);
+            color: var(--sz-muted);
+            font-size: 13px;
+        }
+
+        .sz-content {
+            padding: 22px 18px;
+        }
+
+        /* Cards */
+        .sz-card {
+            background: var(--sz-card);
+            border: 1px solid rgba(32,49,90,.6);
+            border-radius: var(--sz-radius);
+            box-shadow: var(--sz-shadow);
+        }
+
+        /* Buttons */
+        .btn-sz {
+            border-radius: 14px;
+            border: 1px solid rgba(124,58,237,.55);
+            background: linear-gradient(90deg, rgba(124,58,237,.9), rgba(99,102,241,.85));
+            color: white;
+            font-weight: 700;
+        }
+
+            .btn-sz:hover {
+                filter: brightness(1.05);
+            }
+
+        .btn-sz-outline {
+            border-radius: 14px;
+            border: 1px solid rgba(32,49,90,.8);
+            background: rgba(12,19,40,.55);
+            color: var(--sz-text);
+        }
+
+            .btn-sz-outline:hover {
+                border-color: rgba(124,58,237,.55);
+                background: rgba(124,58,237,.10);
+            }
+
+        /* Tables on dark */
+        .table.sz-table {
+            color: var(--sz-text);
+        }
+
+            .table.sz-table thead th {
+                color: #dbe6ff;
+                border-bottom-color: rgba(32,49,90,.7);
+            }
+
+            .table.sz-table td, .table.sz-table th {
+                border-top-color: rgba(32,49,90,.35);
+            }
+
+        /* Responsive */
+        @@media (max-width: 992px) {
+            .sz-sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    @{
+        var current = (ViewContext.RouteData.Values["action"] ?? "").ToString().ToLower();
+        bool isAuth = Request.IsAuthenticated;
+
+        bool canCreate = User.IsInRole("Admin") || User.IsInRole("Moderador");
+    }
+    <div class="sz-app">
+
+        <!-- Sidebar -->
+        <aside class="sz-sidebar">
+            <div class="sz-brand">
+                <i class="fa-solid fa-shield-heart"></i>
+                <span>SafeZone</span>
+            </div>
+
+            <nav class="sz-nav">
+                <a class="@(current=="landing" ? "active" : "")" href="@Url.Action("Landing","Home")">
+                    <i class="fa-solid fa-house"></i> <span>Inicio</span>
+                </a>
+
+                <a class="@(ViewContext.RouteData.Values["controller"]?.ToString()=="Alerts" && current=="index" ? "active" : "")"
+                   href="@Url.Action("Index","Alerts")">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <span>Ver Alertas</span>
+                </a>
+
+                @if (canCreate)
+                {
+                    <a class="@(ViewContext.RouteData.Values["controller"]?.ToString()=="Alerts" && current=="create" ? "active" : "")"
+                       href="@Url.Action("Create","Alerts")">
+                        <i class="fa-solid fa-plus"></i> <span>Crear Alerta</span>
+                    </a>
+                }
+            </nav>
+        </aside>
+
+        <!-- Main -->
+        <main class="sz-main">
+
+            <!-- Topbar -->
+            <header class="sz-topbar">
+                <div class="d-flex align-items-center gap-2">
+                    <span class="sz-pill">
+                        <i class="fa-solid fa-location-dot"></i> Solo Quito • Microservicio activo
+                    </span>
+                </div>
+
+                <div class="d-flex align-items-center gap-2">
+                    @if (isAuth)
+                    {
+                        <span class="sz-pill">
+                            <i class="fa-solid fa-user"></i>
+                            @User.Identity.Name
+                            @if (User.IsInRole("Admin"))
+                            {<span>• Admin</span> }
+                            else if (User.IsInRole("Moderador"))
+                            { <span>• Moderador</span> }
+                            else if (User.IsInRole("Ciudadano"))
+                            { <span>• Ciudadano</span>}
+                        </span>
+
+                        <a class="btn btn-sm btn-sz-outline" href="@Url.Action("Logout","Account")" title="Cerrar sesión">
+                            <i class="fa-solid fa-right-from-bracket"></i> Salir
+                        </a>
+                    }
+                    else
+                    {
+                        <a class="btn btn-sm btn-sz-outline" href="@Url.Action("Login","Account")">
+                            <i class="fa-solid fa-right-to-bracket"></i> Ingresar
+                        </a>
+                        <a class="btn btn-sm btn-sz" href="@Url.Action("Register","Account")">
+                            <i class="fa-solid fa-user-plus"></i> Registrarme
+                        </a>
+                    }
+                </div>
+            </header>
+
+            <!-- Content -->
+            <section class="sz-content">
+                @RenderBody()
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    @Scripts.Render("~/bundles/jquery")  @* si usas bundles *@
+    @RenderSection("scripts", required: false)
+
+    <script>
+        // Activa tooltips (Bootstrap 5)
+        document.addEventListener("DOMContentLoaded", function () {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+            tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl)
+            })
+        });
+    </script>
+</body>
+</html>
+<li class="nav-item">
+    <a class="nav-link" href="@Url.Action("Index","Locations")">
+        Ubicaciones
+    </a>
+</li>
+<li>
+    <a href="@Url.Action("Index","Map")">
+        <i class="bi bi-map"></i> Mapa
+    </a>
+</li>
+

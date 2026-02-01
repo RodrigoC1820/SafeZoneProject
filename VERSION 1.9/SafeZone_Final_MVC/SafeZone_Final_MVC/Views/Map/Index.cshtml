@@ -1,0 +1,302 @@
+﻿@using System.Web.Mvc
+@{
+    ViewBag.Title = "Mapa";
+    var parishes = ViewBag.Parishes as List<SelectListItem>;
+    var categories = ViewBag.Categories as List<SelectListItem>;
+    var statuses = ViewBag.Statuses as List<SelectListItem>;
+}
+
+<div class="container-fluid py-3">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+        <h2 class="m-0">Mapa</h2>
+        <span class="badge rounded-pill bg-success">Datos en vivo</span>
+    </div>
+
+    <!-- Filtros (Bootstrap 5) -->
+    <div class="card shadow-sm mb-3">
+        <div class="card-body">
+            <div class="row g-2 align-items-end">
+                <div class="col-12 col-md-3">
+                    <label class="form-label">Parroquia</label>
+                    <select id="fParish" class="form-select">
+                        <option value="">Todas</option>
+                        @if (parishes != null)
+                        {
+                            foreach (var p in parishes)
+                            {
+                                <option value="@p.Value">@p.Text</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label class="form-label">Buscar (título/sector/dirección)</label>
+                    <input id="fQ" class="form-control" placeholder="Ej: parque, robo..." />
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <label class="form-label">Severidad</label>
+                    <select id="fSeverity" class="form-select">
+                        <option value="">Todas</option>
+                        <option value="1">1 (Baja)</option>
+                        <option value="2">2 (Media)</option>
+                        <option value="3">3 (Alta)</option>
+                    </select>
+                </div>
+
+                <div class="col-6 col-md-2">
+                    <label class="form-label">Solo con coordenadas</label>
+                    <div class="form-check mt-2">
+                        <input class="form-check-input" type="checkbox" id="fOnlyGeo" checked />
+                        <label class="form-check-label" for="fOnlyGeo">Sí</label>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-2 d-grid gap-2">
+                    <button id="btnApply" class="btn btn-primary">Aplicar</button>
+                    <button id="btnClear" class="btn btn-outline-secondary">Limpiar</button>
+                </div>
+            </div>
+
+            <div class="row g-2 mt-2">
+                <div class="col-12 col-md-3">
+                    <label class="form-label">Categoría (opcional)</label>
+                    <select id="fCategory" class="form-select">
+                        <option value="">Todas</option>
+                        @if (categories != null)
+                        {
+                            foreach (var c in categories)
+                            {
+                                <option value="@c.Value">@c.Text</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-3">
+                    <label class="form-label">Estado (opcional)</label>
+                    <select id="fStatus" class="form-select">
+                        <option value="">Todos</option>
+                        @if (statuses != null)
+                        {
+                            foreach (var s in statuses)
+                            {
+                                <option value="@s.Value">@s.Text</option>
+                            }
+                        }
+                    </select>
+                </div>
+
+                <div class="col-12 col-md-6">
+                    <div class="alert alert-info mb-0 d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <div>
+                            <strong id="lblTotal">Listo</strong>
+                            <span class="ms-2 text-muted">Máx. 300 alertas.</span>
+                        </div>
+
+                        <!-- Paso 6: contadores por severidad + toggles -->
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge bg-success" id="bS1">Baja: 0</span>
+                            <span class="badge bg-warning text-dark" id="bS2">Media: 0</span>
+                            <span class="badge bg-danger" id="bS3">Alta: 0</span>
+
+                            <div class="form-check form-check-inline ms-2">
+                                <input class="form-check-input" type="checkbox" id="tS1" checked>
+                                <label class="form-check-label" for="tS1">1</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="tS2" checked>
+                                <label class="form-check-label" for="tS2">2</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="checkbox" id="tS3" checked>
+                                <label class="form-check-label" for="tS3">3</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Mapa -->
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div id="map" style="height: 70vh; width: 100%;"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <!-- Leaflet + Cluster -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+    <script>
+        // ===== MAPA BASE =====
+        const map = L.map('map').setView([-0.1807, -78.4678], 12);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19
+        }).addTo(map);
+
+        // Cluster (una sola vez)
+        const markersCluster = L.markerClusterGroup();
+        map.addLayer(markersCluster);
+
+        // Leyenda simple (Paso 6)
+        const legend = L.control({ position: 'bottomright' });
+        legend.onAdd = function () {
+            const div = L.DomUtil.create('div', 'sz-legend');
+            div.innerHTML = `
+                    <div class="sz-legend-title">Severidad</div>
+                    <div class="sz-legend-row"><span class="dot s1"></span> Baja (1)</div>
+                    <div class="sz-legend-row"><span class="dot s2"></span> Media (2)</div>
+                    <div class="sz-legend-row"><span class="dot s3"></span> Alta (3)</div>
+                `;
+            return div;
+        };
+        legend.addTo(map);
+
+        function markerColor(sev) {
+            if (sev == 3) return "#dc3545"; // rojo bs
+            if (sev == 2) return "#fd7e14"; // naranja
+            return "#198754"; // verde bs
+        }
+
+        function clearMarkers() {
+            markersCluster.clearLayers();
+        }
+
+        function allowSeverity(sev) {
+            const s1 = document.getElementById("tS1").checked;
+            const s2 = document.getElementById("tS2").checked;
+            const s3 = document.getElementById("tS3").checked;
+            if (sev == 1) return s1;
+            if (sev == 2) return s2;
+            if (sev == 3) return s3;
+            return true;
+        }
+
+        function addMarker(item) {
+            if (item.lat == null || item.lng == null) return;
+            if (!allowSeverity(item.severity)) return;
+
+            const icon = L.divIcon({
+                className: "sz-marker",
+                html: `<div style="
+                        width:14px;height:14px;border-radius:50%;
+                        background:${markerColor(item.severity)};
+                        border:2px solid white; box-shadow:0 0 8px rgba(0,0,0,.35);
+                    "></div>`
+            });
+
+            const parish = item.parish || "-";
+            const sector = item.sector || "-";
+            const address = item.address || "-";
+
+            const popupHtml =
+                '<div style="min-width:220px">' +
+                '<div><strong>' + (item.title || 'Alerta') + '</strong></div>' +
+                '<div class="text-muted">' + parish + ' • ' + sector + '</div>' +
+                '<div>Severidad: <strong>' + item.severity + '</strong></div>' +
+                '<div class="small">' + address + '</div>' +
+                '<div class="mt-2">' +
+                '<a class="btn btn-sm btn-outline-primary w-100" href="/Alerts/Details/' + item.id + '">Ver detalle</a>' +
+                '</div>' +
+                '</div>';
+
+            const m = L.marker([item.lat, item.lng], { icon }).bindPopup(popupHtml);
+            markersCluster.addLayer(m);
+        }
+
+        function setCounters(items) {
+            const s1 = items.filter(x => x.severity == 1).length;
+            const s2 = items.filter(x => x.severity == 2).length;
+            const s3 = items.filter(x => x.severity == 3).length;
+
+            document.getElementById("bS1").textContent = "Baja: " + s1;
+            document.getElementById("bS2").textContent = "Media: " + s2;
+            document.getElementById("bS3").textContent = "Alta: " + s3;
+        }
+
+        async function loadMarkers() {
+            const parishId = document.getElementById("fParish").value;
+            const q = document.getElementById("fQ").value;
+            const severity = document.getElementById("fSeverity").value;
+            const categoryId = document.getElementById("fCategory").value;
+            const statusId = document.getElementById("fStatus").value;
+            const onlyGeo = document.getElementById("fOnlyGeo").checked;
+
+            const params = new URLSearchParams();
+            if (parishId) params.append("parishId", parishId);
+            if (q) params.append("q", q);
+            if (severity) params.append("severity", severity);
+            if (categoryId) params.append("categoryId", categoryId);
+            if (statusId) params.append("statusId", statusId);
+            params.append("onlyGeo", onlyGeo ? "true" : "false");
+
+            const url = "/Map/Markers?" + params.toString();
+
+            document.getElementById("lblTotal").textContent = "Cargando...";
+            clearMarkers();
+
+            try {
+                const res = await fetch(url, { headers: { "Accept": "application/json" } });
+                const json = await res.json();
+
+                if (!json || json.ok !== true) throw new Error("Respuesta inválida");
+
+                document.getElementById("lblTotal").textContent = "Total: " + json.total;
+                setCounters(json.items);
+
+                json.items.forEach(addMarker);
+
+                // Fit bounds (solo si hay puntos con coordenadas)
+                const pts = json.items
+                    .filter(x => x.lat != null && x.lng != null && allowSeverity(x.severity))
+                    .slice(0, 150)
+                    .map(x => [x.lat, x.lng]);
+
+                if (pts.length > 0) {
+                    map.fitBounds(L.latLngBounds(pts).pad(0.2));
+                }
+            } catch (e) {
+                document.getElementById("lblTotal").textContent = "Error cargando marcadores";
+                console.error(e);
+            }
+        }
+
+        // Eventos
+        document.getElementById("btnApply").addEventListener("click", loadMarkers);
+
+        document.getElementById("btnClear").addEventListener("click", () => {
+            document.getElementById("fParish").value = "";
+            document.getElementById("fQ").value = "";
+            document.getElementById("fSeverity").value = "";
+            document.getElementById("fCategory").value = "";
+            document.getElementById("fStatus").value = "";
+            document.getElementById("fOnlyGeo").checked = true;
+
+            document.getElementById("tS1").checked = true;
+            document.getElementById("tS2").checked = true;
+            document.getElementById("tS3").checked = true;
+
+            loadMarkers();
+        });
+
+        // Paso 6: toggles severidad refrescan sin tocar filtros
+        document.getElementById("tS1").addEventListener("change", loadMarkers);
+        document.getElementById("tS2").addEventListener("change", loadMarkers);
+        document.getElementById("tS3").addEventListener("change", loadMarkers);
+
+        // Carga inicial
+        loadMarkers();
+    </script>
+}

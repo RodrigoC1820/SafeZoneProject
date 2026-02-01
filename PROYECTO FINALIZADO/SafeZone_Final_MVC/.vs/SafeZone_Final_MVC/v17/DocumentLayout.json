@@ -1,0 +1,53 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\views\\home\\landing.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\views\\home\\landing.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\safezone_final_mvc\\models\\safezonemodel.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\models\\safezonemodel.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Landing.cshtml",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Home\\Landing.cshtml",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Views\\Home\\Landing.cshtml",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Home\\Landing.cshtml",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Views\\Home\\Landing.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADoBAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-30T02:19:47.156Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "SafeZoneModel.edmx [Diagram1]",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Models\\SafeZoneModel.edmx",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Models\\SafeZoneModel.edmx",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Models\\SafeZoneModel.edmx [Diagram1]",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Models\\SafeZoneModel.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2026-01-31T22:18:04.357Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

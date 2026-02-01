@@ -1,0 +1,192 @@
+@model SafeZone_Final_MVC.Models.Alerts
+@{
+    Layout = null; // IMPORTANTE para PDF
+
+    var category = Model.AlertCategories != null ? Model.AlertCategories.CategoryName : "—";
+    var status = Model.AlertStatuses != null ? Model.AlertStatuses.StatusName : "—";
+    var sector = Model.Locations != null ? Model.Locations.Sector : "—";
+    var reported = Model.Users != null ? Model.Users.FullName : "—";
+
+    // Colores simples (texto) para PDF
+    string sevText;
+    string sevChip;
+
+    if (Model.Severity >= 4)
+    {
+        sevText = "ALTA";
+        sevChip = "chip chip-red";
+    }
+    else if (Model.Severity == 3)
+    {
+        sevText = "MEDIA";
+        sevChip = "chip chip-yellow";
+    }
+    else
+    {
+        sevText = "BAJA";
+        sevChip = "chip chip-green";
+    }
+
+    string statusChip = "chip";
+    var st = (status ?? "").ToLower();
+
+    if (st.Contains("atendida"))
+    {
+        statusChip = "chip chip-green";
+    }
+    else if (st.Contains("proceso") || st.Contains("pend"))
+    {
+        statusChip = "chip chip-yellow";
+    }
+    else
+    {
+        statusChip = "chip chip-gray";
+    }
+}
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Detalle de Alerta - SafeZone</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            color: #111;
+        }
+
+        .header {
+            border-bottom: 2px solid #111;
+            padding-bottom: 10px;
+            margin-bottom: 14px;
+        }
+
+        .title {
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .sub {
+            color: #444;
+            margin: 4px 0 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .box {
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 12px;
+        }
+
+            .box h3 {
+                margin: 0 0 8px;
+                font-size: 14px;
+            }
+
+        .row {
+            margin: 6px 0;
+        }
+
+        .lbl {
+            font-weight: 700;
+        }
+
+        .chips {
+            margin-top: 8px;
+        }
+
+        .chip {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-right: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .chip-red {
+            background: #ffe6e6;
+            border-color: #ff8f8f;
+        }
+
+        .chip-yellow {
+            background: #fff6d6;
+            border-color: #ffd36b;
+        }
+
+        .chip-green {
+            background: #e6ffe9;
+            border-color: #7be58a;
+        }
+
+        .chip-gray {
+            background: #f2f2f2;
+            border-color: #cfcfcf;
+        }
+
+        .muted {
+            color: #555;
+        }
+
+        .desc {
+            white-space: pre-wrap;
+            line-height: 1.35;
+        }
+
+        .footer {
+            border-top: 1px solid #ddd;
+            margin-top: 14px;
+            padding-top: 10px;
+            color: #666;
+            font-size: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <p class="title">SafeZone Quito — Detalle de Alerta</p>
+        <p class="sub">
+            ID: <b>@Model.AlertId</b> ·
+            Fecha: <b>@(Model.OccurredAt?.ToString("dd/MM/yyyy HH:mm") ?? Model.CreatedAt.ToString("dd/MM/yyyy HH:mm"))</b>
+        </p>
+
+        <div class="chips">
+            <span class="@statusChip">Estado: @status</span>
+            <span class="@sevChip">Severidad: @Model.Severity (@sevText)</span>
+        </div>
+    </div>
+
+    <div class="grid">
+        <div class="box">
+            <h3>Datos del reporte</h3>
+
+            <div class="row"><span class="lbl">Título:</span> @Model.Title</div>
+            <div class="row"><span class="lbl">Categoría:</span> @category</div>
+            <div class="row"><span class="lbl">Sector:</span> @sector</div>
+            <div class="row"><span class="lbl">Reportado por:</span> @reported</div>
+
+            <div class="row muted" style="margin-top:10px;">
+                Interpretación severidad: 1–2 baja · 3 media · 4–5 alta
+            </div>
+        </div>
+
+        <div class="box">
+            <h3>Descripción</h3>
+            <div class="desc">@(String.IsNullOrWhiteSpace(Model.Description) ? "—" : Model.Description)</div>
+        </div>
+    </div>
+
+    <div class="footer">
+        Documento generado desde SafeZone (MVC) — @DateTime.Now.ToString("dd/MM/yyyy HH:mm")
+    </div>
+</body>
+</html>

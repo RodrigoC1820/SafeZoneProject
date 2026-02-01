@@ -1,0 +1,30 @@
+﻿@model SafeZone_Final_MVC.Models.Alerts
+
+@{
+    ViewBag.Title = "Eliminar Alerta";
+}
+
+<h2>Eliminar Alerta</h2>
+
+<div class="alert alert-danger">
+    ¿Seguro que deseas eliminar esta alerta? Esta acción no se puede deshacer.
+</div>
+
+<div class="panel panel-default">
+    <div class="panel-heading"><b>@Model.Title</b></div>
+    <div class="panel-body">
+        <p><b>Categoría:</b> @(Model.AlertCategories != null ? Model.AlertCategories.CategoryName : "—")</p>
+        <p><b>Estado:</b> @(Model.AlertStatuses != null ? Model.AlertStatuses.StatusName : "—")</p>
+        <p><b>Ubicación:</b> @(Model.Locations != null ? Model.Locations.Sector : "—")</p>
+        <p><b>Reportado por:</b> @(Model.Users != null ? Model.Users.FullName : "—")</p>
+        <p><b>Severidad:</b> @Model.Severity</p>
+        <p><b>Fecha:</b> @Model.OccurredAt.ToString("dd/MM/yyyy HH:mm")</p>
+    </div>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <input type="submit" value="Eliminar" class="btn btn-danger" />
+    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-default" })
+}

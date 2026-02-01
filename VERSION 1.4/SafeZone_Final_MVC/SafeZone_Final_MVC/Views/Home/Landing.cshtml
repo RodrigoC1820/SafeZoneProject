@@ -1,0 +1,171 @@
+﻿@{
+    ViewBag.Title = "Inicio";
+    bool canCreate = User.IsInRole("Admin") || User.IsInRole("Moderador");
+}
+
+<div class="container-fluid">
+
+    <!-- HERO -->
+    <div class="sz-card p-4 p-md-5 mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 align-items-start">
+            <div>
+                <div class="sz-pill mb-3">
+                    <i class="fa-solid fa-shield-heart"></i> Solo Quito • Comunidad Safe
+                </div>
+
+                <h1 class="display-6 fw-bold mb-2">SafeZone</h1>
+                <p class="text-white-50 mb-4" style="max-width: 720px;">
+                    Reporta alertas, consulta información de riesgo con tu microservicio y ayuda a que la comunidad
+                    se mantenga informada y segura.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-sz" href="@Url.Action("Index","Alerts")">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i> Ver Alertas
+                    </a>
+
+                    @if (canCreate)
+                    {
+                        <a class="btn btn-sz-outline" href="@Url.Action("Create","Alerts")"
+                           data-bs-toggle="tooltip" title="Disponible para Admin y Moderador">
+                            <i class="fa-solid fa-plus me-2"></i> Crear Alerta
+                        </a>
+                    }
+                    else
+                    {
+                        <button class="btn btn-sz-outline" disabled
+                                data-bs-toggle="tooltip" title="Solo Admin/Moderador pueden crear alertas">
+                            <i class="fa-solid fa-lock me-2"></i> Crear Alerta
+                        </button>
+                    }
+
+                    <a class="btn btn-sz-outline" href="@Url.Action("Index","Alerts")#stats">
+                        <i class="fa-solid fa-chart-column me-2"></i> Estadísticas
+                    </a>
+                </div>
+            </div>
+
+            <div class="d-none d-md-flex align-items-center">
+                <div class="sz-pill">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Tip: En “Detalles” consulta el riesgo del sector desde tu API
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ¿CÓMO FUNCIONA? -->
+    <div class="row g-3 mb-4">
+        <div class="col-12">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-circle-question me-2"></i>¿Cómo funciona SafeZone?</h4>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="sz-card p-4 h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="fa-solid fa-pen-to-square text-success"></i>
+                    <h6 class="m-0 fw-bold">1) Reporta / Gestiona</h6>
+                </div>
+                <p class="text-white-50 mb-0">
+                    Admin o Moderador crean alertas con categoría, estado, severidad y ubicación.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="sz-card p-4 h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="fa-solid fa-filter text-warning"></i>
+                    <h6 class="m-0 fw-bold">2) Filtra y revisa</h6>
+                </div>
+                <p class="text-white-50 mb-0">
+                    Todos pueden ver alertas y usar filtros para encontrar información rápidamente.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="sz-card p-4 h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="fa-solid fa-bolt text-info"></i>
+                    <h6 class="m-0 fw-bold">3) Consulta tu API</h6>
+                </div>
+                <p class="text-white-50 mb-0">
+                    En “Detalles” se consulta el microservicio de riesgo por sector y se muestra el resultado.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ROLES -->
+    <div class="row g-3 mb-4">
+        <div class="col-12">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-users me-2"></i>Roles</h4>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="sz-card p-4 h-100">
+                <h6 class="fw-bold mb-2"><i class="fa-solid fa-crown me-2 text-warning"></i>Admin</h6>
+                <ul class="text-white-50 mb-0">
+                    <li>Crea alertas</li>
+                    <li>Edita / Elimina</li>
+                    <li>Gestiona estado y seguimiento</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="sz-card p-4 h-100">
+                <h6 class="fw-bold mb-2"><i class="fa-solid fa-user-shield me-2 text-info"></i>Moderador</h6>
+                <ul class="text-white-50 mb-0">
+                    <li>Crea alertas</li>
+                    <li>Edita / Actualiza estado</li>
+                    <li>Ayuda en verificación comunitaria</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="sz-card p-4 h-100">
+                <h6 class="fw-bold mb-2"><i class="fa-solid fa-user me-2 text-success"></i>Ciudadano</h6>
+                <ul class="text-white-50 mb-0">
+                    <li>Ve alertas</li>
+                    <li>Filtra por categoría/estado/ubicación</li>
+                    <li>Consulta detalles y riesgo por sector</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- ESTADÍSTICAS -->
+    <div class="row g-3 mb-2">
+        <div class="col-12">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-chart-line me-2"></i>Estadísticas</h4>
+        </div>
+
+        <div class="col-12">
+            <div class="sz-card p-4">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-2">
+                    <div>
+                        <h6 class="fw-bold mb-1"><i class="fa-solid fa-chart-column me-2"></i>Panel de gráficos</h6>
+                        <p class="text-white-50 mb-0">
+                            Visualiza tendencia mensual, top ubicaciones y filtros por rango de fechas (From/To).
+                        </p>
+                    </div>
+                    <a class="btn btn-sz-outline" href="@Url.Action("Index","Alerts")#stats">
+                        <i class="fa-solid fa-arrow-right me-2"></i> Ver gráficos
+                    </a>
+                </div>
+
+                <hr style="border-color: rgba(32,49,90,.55);" />
+
+                <!-- Placeholder: aquí irán tus charts (Chart.js) -->
+                <div class="text-white-50">
+                    <i class="fa-regular fa-circle-dot me-2"></i>
+                    Aquí insertaremos: Gráfico de alertas por mes • Top 5 ubicaciones • Filtro From/To
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,476 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="SafeZoneDB_Quito_2026Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="AlertCategories">
+    <Key>
+      <PropertyRef Name="CategoryId" />
+    </Key>
+    <Property Name="CategoryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="CategoryName" Type="nvarchar" MaxLength="60" Nullable="false" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AlertComments">
+    <Key>
+      <PropertyRef Name="CommentId" />
+    </Key>
+    <Property Name="CommentId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="AlertId" Type="int" Nullable="false" />
+    <Property Name="UserId" Type="int" Nullable="false" />
+    <Property Name="Comment" Type="nvarchar" MaxLength="800" Nullable="false" />
+    <Property Name="CreatedAt" Type="datetime2" Precision="7" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AlertFollowers">
+    <Key>
+      <PropertyRef Name="AlertId" />
+      <PropertyRef Name="UserId" />
+    </Key>
+    <Property Name="AlertId" Type="int" Nullable="false" />
+    <Property Name="UserId" Type="int" Nullable="false" />
+    <Property Name="CreatedAt" Type="datetime2" Precision="7" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Alerts">
+    <Key>
+      <PropertyRef Name="AlertId" />
+    </Key>
+    <Property Name="AlertId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Title" Type="nvarchar" MaxLength="120" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="800" Nullable="false" />
+    <Property Name="Severity" Type="tinyint" Nullable="false" />
+    <Property Name="OccurredAt" Type="datetime2" Precision="7" />
+    <Property Name="CategoryId" Type="int" Nullable="false" />
+    <Property Name="StatusId" Type="int" Nullable="false" />
+    <Property Name="LocationId" Type="int" Nullable="false" />
+    <Property Name="ReportedById" Type="int" Nullable="false" />
+    <Property Name="CreatedAt" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="UpdatedAt" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="IsDeleted" Type="bit" Nullable="false" />
+    <Property Name="DeletedAt" Type="datetime2" Precision="7" />
+  </EntityType>
+  <EntityType Name="AlertStatuses">
+    <Key>
+      <PropertyRef Name="StatusId" />
+    </Key>
+    <Property Name="StatusId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="StatusName" Type="nvarchar" MaxLength="40" Nullable="false" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AuditLog">
+    <Key>
+      <PropertyRef Name="AuditId" />
+    </Key>
+    <Property Name="AuditId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="TableName" Type="nvarchar" MaxLength="50" Nullable="false" />
+    <Property Name="ActionName" Type="nvarchar" MaxLength="10" Nullable="false" />
+    <Property Name="KeyValue" Type="nvarchar" MaxLength="80" Nullable="false" />
+    <Property Name="ChangedAt" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="ChangedById" Type="int" />
+    <Property Name="Details" Type="nvarchar" MaxLength="1000" />
+  </EntityType>
+  <EntityType Name="Locations">
+    <Key>
+      <PropertyRef Name="LocationId" />
+    </Key>
+    <Property Name="LocationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ParishId" Type="int" Nullable="false" />
+    <Property Name="Sector" Type="nvarchar" MaxLength="120" Nullable="false" />
+    <Property Name="Address" Type="nvarchar" MaxLength="200" />
+    <Property Name="Latitude" Type="decimal" Precision="9" Scale="6" />
+    <Property Name="Longitude" Type="decimal" Precision="9" Scale="6" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+    <Property Name="CreatedAt" Type="datetime2" Precision="7" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Parishes">
+    <Key>
+      <PropertyRef Name="ParishId" />
+    </Key>
+    <Property Name="ParishId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ParishName" Type="nvarchar" MaxLength="80" Nullable="false" />
+    <Property Name="ParishType" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+    <Property Name="CreatedAt" Type="datetime2" Precision="7" Nullable="false" />
+  </EntityType>
+  <EntityType Name="QuitoParishes">
+    <Key>
+      <PropertyRef Name="ParishId" />
+    </Key>
+    <Property Name="ParishId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ParishName" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="ParishType" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Roles">
+    <Key>
+      <PropertyRef Name="RoleId" />
+    </Key>
+    <Property Name="RoleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RoleName" Type="nvarchar" MaxLength="30" Nullable="false" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="principal_id" Type="int" Nullable="false" />
+    <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="version" Type="int" />
+    <Property Name="definition" Type="varbinary(max)" />
+  </EntityType>
+  <EntityType Name="UserRoles">
+    <Key>
+      <PropertyRef Name="UserId" />
+      <PropertyRef Name="RoleId" />
+    </Key>
+    <Property Name="UserId" Type="int" Nullable="false" />
+    <Property Name="RoleId" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Users">
+    <Key>
+      <PropertyRef Name="UserId" />
+    </Key>
+    <Property Name="UserId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="FullName" Type="nvarchar" MaxLength="120" Nullable="false" />
+    <Property Name="Email" Type="nvarchar" MaxLength="120" Nullable="false" />
+    <Property Name="PasswordHash" Type="nvarchar" MaxLength="255" />
+    <Property Name="IsActive" Type="bit" Nullable="false" />
+    <Property Name="CreatedAt" Type="datetime2" Precision="7" Nullable="false" />
+  </EntityType>
+  <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'SafeZoneDB_Quito_2026.dbo.vw_AlertsFull' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+  <EntityType Name="vw_AlertsFull">
+    <Key>
+      <PropertyRef Name="AlertId" />
+      <PropertyRef Name="Title" />
+      <PropertyRef Name="Description" />
+      <PropertyRef Name="Severity" />
+      <PropertyRef Name="CreatedAt" />
+      <PropertyRef Name="CategoryName" />
+      <PropertyRef Name="StatusName" />
+      <PropertyRef Name="ParishName" />
+      <PropertyRef Name="ParishType" />
+      <PropertyRef Name="Sector" />
+      <PropertyRef Name="ReportedBy" />
+    </Key>
+    <Property Name="AlertId" Type="int" Nullable="false" />
+    <Property Name="Title" Type="nvarchar" MaxLength="120" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="800" Nullable="false" />
+    <Property Name="Severity" Type="tinyint" Nullable="false" />
+    <Property Name="CreatedAt" Type="datetime2" Precision="7" Nullable="false" />
+    <Property Name="OccurredAt" Type="datetime2" Precision="7" />
+    <Property Name="CategoryName" Type="nvarchar" MaxLength="60" Nullable="false" />
+    <Property Name="StatusName" Type="nvarchar" MaxLength="40" Nullable="false" />
+    <Property Name="ParishName" Type="nvarchar" MaxLength="80" Nullable="false" />
+    <Property Name="ParishType" Type="nvarchar" MaxLength="20" Nullable="false" />
+    <Property Name="Sector" Type="nvarchar" MaxLength="120" Nullable="false" />
+    <Property Name="Address" Type="nvarchar" MaxLength="200" />
+    <Property Name="ReportedBy" Type="nvarchar" MaxLength="120" Nullable="false" />
+  </EntityType>
+  <Association Name="FK_AlertComments_Alerts">
+    <End Role="Alerts" Type="Self.Alerts" Multiplicity="1" />
+    <End Role="AlertComments" Type="Self.AlertComments" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Alerts">
+        <PropertyRef Name="AlertId" />
+      </Principal>
+      <Dependent Role="AlertComments">
+        <PropertyRef Name="AlertId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AlertComments_Users">
+    <End Role="Users" Type="Self.Users" Multiplicity="1" />
+    <End Role="AlertComments" Type="Self.AlertComments" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="UserId" />
+      </Principal>
+      <Dependent Role="AlertComments">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AlertFollowers_Alerts">
+    <End Role="Alerts" Type="Self.Alerts" Multiplicity="1" />
+    <End Role="AlertFollowers" Type="Self.AlertFollowers" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Alerts">
+        <PropertyRef Name="AlertId" />
+      </Principal>
+      <Dependent Role="AlertFollowers">
+        <PropertyRef Name="AlertId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AlertFollowers_Users">
+    <End Role="Users" Type="Self.Users" Multiplicity="1" />
+    <End Role="AlertFollowers" Type="Self.AlertFollowers" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="UserId" />
+      </Principal>
+      <Dependent Role="AlertFollowers">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Alerts_Category">
+    <End Role="AlertCategories" Type="Self.AlertCategories" Multiplicity="1" />
+    <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AlertCategories">
+        <PropertyRef Name="CategoryId" />
+      </Principal>
+      <Dependent Role="Alerts">
+        <PropertyRef Name="CategoryId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Alerts_Location">
+    <End Role="Locations" Type="Self.Locations" Multiplicity="1" />
+    <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Locations">
+        <PropertyRef Name="LocationId" />
+      </Principal>
+      <Dependent Role="Alerts">
+        <PropertyRef Name="LocationId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Alerts_Status">
+    <End Role="AlertStatuses" Type="Self.AlertStatuses" Multiplicity="1" />
+    <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AlertStatuses">
+        <PropertyRef Name="StatusId" />
+      </Principal>
+      <Dependent Role="Alerts">
+        <PropertyRef Name="StatusId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Alerts_User">
+    <End Role="Users" Type="Self.Users" Multiplicity="1" />
+    <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="UserId" />
+      </Principal>
+      <Dependent Role="Alerts">
+        <PropertyRef Name="ReportedById" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Locations_Parish">
+    <End Role="Parishes" Type="Self.Parishes" Multiplicity="1" />
+    <End Role="Locations" Type="Self.Locations" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Parishes">
+        <PropertyRef Name="ParishId" />
+      </Principal>
+      <Dependent Role="Locations">
+        <PropertyRef Name="ParishId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Locations_Parishes">
+    <End Role="Parishes" Type="Self.Parishes" Multiplicity="1" />
+    <End Role="Locations" Type="Self.Locations" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Parishes">
+        <PropertyRef Name="ParishId" />
+      </Principal>
+      <Dependent Role="Locations">
+        <PropertyRef Name="ParishId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Locations_QuitoParishes">
+    <End Role="QuitoParishes" Type="Self.QuitoParishes" Multiplicity="1" />
+    <End Role="Locations" Type="Self.Locations" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="QuitoParishes">
+        <PropertyRef Name="ParishId" />
+      </Principal>
+      <Dependent Role="Locations">
+        <PropertyRef Name="ParishId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UserRoles_Role">
+    <End Role="Roles" Type="Self.Roles" Multiplicity="1" />
+    <End Role="UserRoles" Type="Self.UserRoles" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Roles">
+        <PropertyRef Name="RoleId" />
+      </Principal>
+      <Dependent Role="UserRoles">
+        <PropertyRef Name="RoleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_UserRoles_User">
+    <End Role="Users" Type="Self.Users" Multiplicity="1" />
+    <End Role="UserRoles" Type="Self.UserRoles" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="UserId" />
+      </Principal>
+      <Dependent Role="UserRoles">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
+  <Function Name="sp_Alerts_Create" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Title" Type="nvarchar" Mode="In" />
+    <Parameter Name="Description" Type="nvarchar" Mode="In" />
+    <Parameter Name="Severity" Type="tinyint" Mode="In" />
+    <Parameter Name="OccurredAt" Type="datetime2" Mode="In" />
+    <Parameter Name="CategoryId" Type="int" Mode="In" />
+    <Parameter Name="StatusId" Type="int" Mode="In" />
+    <Parameter Name="LocationId" Type="int" Mode="In" />
+    <Parameter Name="ReportedById" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_Alerts_Search" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="Q" Type="nvarchar" Mode="In" />
+    <Parameter Name="CategoryId" Type="int" Mode="In" />
+    <Parameter Name="StatusId" Type="int" Mode="In" />
+    <Parameter Name="ParishId" Type="int" Mode="In" />
+    <Parameter Name="FromDate" Type="date" Mode="In" />
+    <Parameter Name="ToDate" Type="date" Mode="In" />
+  </Function>
+  <Function Name="sp_Alerts_SoftDelete" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="AlertId" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_Alerts_Update" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="AlertId" Type="int" Mode="In" />
+    <Parameter Name="Title" Type="nvarchar" Mode="In" />
+    <Parameter Name="Description" Type="nvarchar" Mode="In" />
+    <Parameter Name="Severity" Type="tinyint" Mode="In" />
+    <Parameter Name="OccurredAt" Type="datetime2" Mode="In" />
+    <Parameter Name="CategoryId" Type="int" Mode="In" />
+    <Parameter Name="StatusId" Type="int" Mode="In" />
+    <Parameter Name="LocationId" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+    <Parameter Name="version" Type="int" Mode="In" />
+    <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+  </Function>
+  <Function Name="sp_creatediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+    <Parameter Name="version" Type="int" Mode="In" />
+    <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+  </Function>
+  <Function Name="sp_dropdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_helpdiagramdefinition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_helpdiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+  </Function>
+  <Function Name="sp_renamediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+    <Parameter Name="owner_id" Type="int" Mode="In" />
+    <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
+  </Function>
+  <Function Name="sp_Stats_AlertsByMonth" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FromDate" Type="date" Mode="In" />
+    <Parameter Name="ToDate" Type="date" Mode="In" />
+  </Function>
+  <Function Name="sp_Stats_Top5Parishes" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FromDate" Type="date" Mode="In" />
+    <Parameter Name="ToDate" Type="date" Mode="In" />
+  </Function>
+  <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+  <EntityContainer Name="SafeZoneDB_Quito_2026ModelStoreContainer">
+    <EntitySet Name="AlertCategories" EntityType="Self.AlertCategories" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AlertComments" EntityType="Self.AlertComments" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AlertFollowers" EntityType="Self.AlertFollowers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Alerts" EntityType="Self.Alerts" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AlertStatuses" EntityType="Self.AlertStatuses" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AuditLog" EntityType="Self.AuditLog" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Locations" EntityType="Self.Locations" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Parishes" EntityType="Self.Parishes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="QuitoParishes" EntityType="Self.QuitoParishes" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="UserRoles" EntityType="Self.UserRoles" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="vw_AlertsFull" EntityType="Self.vw_AlertsFull" store:Type="Views" store:Schema="dbo">
+      <DefiningQuery>SELECT 
+    [vw_AlertsFull].[AlertId] AS [AlertId], 
+    [vw_AlertsFull].[Title] AS [Title], 
+    [vw_AlertsFull].[Description] AS [Description], 
+    [vw_AlertsFull].[Severity] AS [Severity], 
+    [vw_AlertsFull].[CreatedAt] AS [CreatedAt], 
+    [vw_AlertsFull].[OccurredAt] AS [OccurredAt], 
+    [vw_AlertsFull].[CategoryName] AS [CategoryName], 
+    [vw_AlertsFull].[StatusName] AS [StatusName], 
+    [vw_AlertsFull].[ParishName] AS [ParishName], 
+    [vw_AlertsFull].[ParishType] AS [ParishType], 
+    [vw_AlertsFull].[Sector] AS [Sector], 
+    [vw_AlertsFull].[Address] AS [Address], 
+    [vw_AlertsFull].[ReportedBy] AS [ReportedBy]
+    FROM [dbo].[vw_AlertsFull] AS [vw_AlertsFull]</DefiningQuery>
+    </EntitySet>
+    <AssociationSet Name="FK_AlertComments_Alerts" Association="Self.FK_AlertComments_Alerts">
+      <End Role="Alerts" EntitySet="Alerts" />
+      <End Role="AlertComments" EntitySet="AlertComments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AlertComments_Users" Association="Self.FK_AlertComments_Users">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="AlertComments" EntitySet="AlertComments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AlertFollowers_Alerts" Association="Self.FK_AlertFollowers_Alerts">
+      <End Role="Alerts" EntitySet="Alerts" />
+      <End Role="AlertFollowers" EntitySet="AlertFollowers" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AlertFollowers_Users" Association="Self.FK_AlertFollowers_Users">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="AlertFollowers" EntitySet="AlertFollowers" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Alerts_Category" Association="Self.FK_Alerts_Category">
+      <End Role="AlertCategories" EntitySet="AlertCategories" />
+      <End Role="Alerts" EntitySet="Alerts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Alerts_Location" Association="Self.FK_Alerts_Location">
+      <End Role="Locations" EntitySet="Locations" />
+      <End Role="Alerts" EntitySet="Alerts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Alerts_Status" Association="Self.FK_Alerts_Status">
+      <End Role="AlertStatuses" EntitySet="AlertStatuses" />
+      <End Role="Alerts" EntitySet="Alerts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Alerts_User" Association="Self.FK_Alerts_User">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="Alerts" EntitySet="Alerts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Locations_Parish" Association="Self.FK_Locations_Parish">
+      <End Role="Parishes" EntitySet="Parishes" />
+      <End Role="Locations" EntitySet="Locations" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Locations_Parishes" Association="Self.FK_Locations_Parishes">
+      <End Role="Parishes" EntitySet="Parishes" />
+      <End Role="Locations" EntitySet="Locations" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Locations_QuitoParishes" Association="Self.FK_Locations_QuitoParishes">
+      <End Role="QuitoParishes" EntitySet="QuitoParishes" />
+      <End Role="Locations" EntitySet="Locations" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserRoles_Role" Association="Self.FK_UserRoles_Role">
+      <End Role="Roles" EntitySet="Roles" />
+      <End Role="UserRoles" EntitySet="UserRoles" />
+    </AssociationSet>
+    <AssociationSet Name="FK_UserRoles_User" Association="Self.FK_UserRoles_User">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="UserRoles" EntitySet="UserRoles" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

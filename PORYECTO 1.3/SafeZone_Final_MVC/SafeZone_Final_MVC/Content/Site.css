@@ -1,0 +1,224 @@
+﻿/* Set padding to keep content from hitting the edges */
+.body-content {
+    margin-top: 15px;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Override the default bootstrap behavior where horizontal description lists 
+   will truncate terms that are too long to fit in the left column 
+*/
+.dl-horizontal dt {
+    white-space: normal;
+}
+
+/* Set width on the form input elements since they're 100% wide by default */
+input,
+select,
+textarea {
+    max-width: 280px;
+}
+/* ========= SafeZone Theme ========= */
+.sz-body {
+    background: #0b1220;
+    color: #eaf0ff;
+}
+
+.sz-nav {
+    background: rgba(11, 18, 32, 0.85);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+}
+
+.sz-brand {
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.sz-brand-accent {
+    color: #5eead4;
+}
+
+.sz-footer {
+    padding: 18px 0;
+    background: rgba(11, 18, 32, 0.85);
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.sz-footer-mini {
+    opacity: 0.9;
+}
+
+/* Hero */
+.sz-hero {
+    padding: 70px 0 50px;
+    background: radial-gradient(700px circle at 15% 15%, rgba(94, 234, 212, 0.15), transparent 60%), radial-gradient(700px circle at 85% 10%, rgba(59, 130, 246, 0.18), transparent 55%), radial-gradient(900px circle at 50% 80%, rgba(239, 68, 68, 0.12), transparent 55%);
+}
+
+.sz-badge {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.10);
+    color: #eaf0ff;
+    padding: 10px 12px;
+    border-radius: 999px;
+}
+
+.sz-title {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 10px 0 12px;
+}
+
+.sz-accent {
+    color: #60a5fa;
+}
+
+.sz-subtitle {
+    font-size: 16px;
+    opacity: 0.92;
+    max-width: 620px;
+}
+
+/* Buttons */
+.sz-btn {
+    transition: transform .15s ease, box-shadow .15s ease;
+    border-radius: 14px;
+}
+
+    .sz-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+.sz-btn-dark {
+    border-color: rgba(255,255,255,0.20) !important;
+    color: #eaf0ff !important;
+}
+
+/* Mini severity dots */
+.sz-mini {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.sz-mini-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.sz-dot {
+    font-size: 11px;
+}
+
+.sz-dot-red {
+    color: #ef4444;
+}
+
+.sz-dot-yellow {
+    color: #f59e0b;
+}
+
+.sz-dot-green {
+    color: #22c55e;
+}
+
+/* Cards */
+.sz-card {
+    border-radius: 22px;
+    border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.06);
+    overflow: hidden;
+    box-shadow: 0 14px 45px rgba(0,0,0,0.25);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+    .sz-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 60px rgba(0,0,0,0.28);
+    }
+
+.sz-card-header {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 14px 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-weight: 700;
+}
+
+.sz-card-body {
+    padding: 16px;
+}
+
+.sz-feature {
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(11, 18, 32, 0.30);
+    margin-bottom: 12px;
+    transition: transform .15s ease;
+}
+
+    .sz-feature:hover {
+        transform: translateY(-2px);
+    }
+
+    .sz-feature i {
+        font-size: 18px;
+        margin-top: 2px;
+        color: #5eead4;
+    }
+
+    .sz-feature h5 {
+        margin: 0;
+        font-weight: 800;
+        font-size: 15px;
+    }
+
+    .sz-feature p {
+        margin: 4px 0 0;
+        opacity: 0.92;
+        font-size: 13px;
+    }
+
+.sz-hr {
+    border-color: rgba(255,255,255,0.10);
+    margin: 14px 0;
+}
+
+/* Section */
+.sz-section {
+    padding: 30px 0 60px;
+}
+
+.sz-section-head h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.sz-section-head p {
+    opacity: 0.9;
+}
+
+.sz-box {
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.10);
+    background: rgba(255,255,255,0.05);
+    padding: 16px;
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+    .sz-box:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 40px rgba(0,0,0,0.25);
+    }

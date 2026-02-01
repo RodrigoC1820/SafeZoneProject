@@ -1,0 +1,140 @@
+﻿@{
+    ViewBag.Title = "Inicio";
+}
+
+<h2>Bienvenido a SafeZone</h2>
+<p>Ya estás logueado ✅</p>
+
+
+<div class="sz-hero">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <span class="badge sz-badge mb-3">
+                    <i class="fa-solid fa-location-dot"></i> Solo Quito · Alertas comunitarias en tiempo real
+                </span>
+
+                <h1 class="sz-title">
+                    SafeZone <span class="sz-accent">Quito</span>
+                </h1>
+
+                <p class="sz-subtitle">
+                    Reporta y visualiza alertas por parroquias de Quito. Identifica severidad, ubicación y estado.
+                    Tu comunidad, más segura y conectada.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <a href="@Url.Action("Index","Alerts")" class="btn btn-primary btn-lg sz-btn">
+                        <i class="fa-solid fa-triangle-exclamation"></i> Ver Alertas
+                    </a>
+                    <a href="#stats" class="btn btn-outline-light btn-lg sz-btn">
+                        <i class="fa-solid fa-chart-line"></i> Ver Estadísticas
+                    </a>
+                </div>
+
+                <div class="sz-mini mt-4">
+                    <div class="sz-mini-item" title="Severidad alta">
+                        <i class="fa-solid fa-circle sz-dot sz-dot-red"></i>
+                        <span>Alta</span>
+                    </div>
+                    <div class="sz-mini-item" title="Severidad media">
+                        <i class="fa-solid fa-circle sz-dot sz-dot-yellow"></i>
+                        <span>Media</span>
+                    </div>
+                    <div class="sz-mini-item" title="Severidad baja">
+                        <i class="fa-solid fa-circle sz-dot sz-dot-green"></i>
+                        <span>Baja</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 mt-5 mt-lg-0">
+                <div class="sz-card">
+                    <div class="sz-card-header">
+                        <i class="fa-solid fa-shield-heart"></i>
+                        <span>¿Qué puedes hacer aquí?</span>
+                    </div>
+
+                    <div class="sz-card-body">
+                        <div class="sz-feature">
+                            <i class="fa-solid fa-bell"></i>
+                            <div>
+                                <h5>Alertas en vivo</h5>
+                                <p>Consulta alertas recientes por parroquia, fecha y severidad.</p>
+                            </div>
+                        </div>
+
+                        <div class="sz-feature">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                            <div>
+                                <h5>Ubicación y referencia</h5>
+                                <p>Registra dirección, referencia y parroquia para ubicar el evento.</p>
+                            </div>
+                        </div>
+
+                        <div class="sz-feature">
+                            <i class="fa-solid fa-check-double"></i>
+                            <div>
+                                <h5>Estado de atención</h5>
+                                <p>Marca alertas como atendidas y deja evidencia de seguimiento.</p>
+                            </div>
+                        </div>
+
+                        <hr class="sz-hr" />
+
+                        <div class="d-grid gap-2">
+                            <a href="@Url.Action("Create","Alerts")" class="btn btn-success btn-lg sz-btn">
+                                <i class="fa-solid fa-plus"></i> Reportar Alerta
+                            </a>
+                            <a href="@Url.Action("Index","Alerts")" class="btn btn-outline-secondary btn-lg sz-btn-dark">
+                                <i class="fa-solid fa-list"></i> Explorar Alertas
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<section id="stats" class="container sz-section">
+    <div class="row g-4">
+        <div class="col-lg-12">
+            <div class="sz-section-head">
+                <h2><i class="fa-solid fa-chart-column"></i> Estadísticas</h2>
+                <p>Accede a los gráficos de alertas por mes y top 5 ubicaciones.</p>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="sz-box">
+                <h4><i class="fa-solid fa-calendar-days"></i> Alertas por mes</h4>
+                <p>Visualiza la tendencia mensual para identificar picos de riesgo.</p>
+                <a href="@Url.Action("Dashboard","Reports")" class="btn btn-outline-primary w-100">
+                    Ir a gráficos
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="sz-box">
+                <h4><i class="fa-solid fa-ranking-star"></i> Top 5 ubicaciones</h4>
+                <p>Revisa las zonas con más reportes y enfoca la prevención.</p>
+                <a href="@Url.Action("Dashboard","Reports")" class="btn btn-outline-primary w-100">
+                    Ir a gráficos
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="sz-box">
+                <h4><i class="fa-solid fa-filter"></i> Filtro por fechas</h4>
+                <p>Filtra por rango (From/To) para análisis más preciso.</p>
+                <a href="@Url.Action("Dashboard","Reports")" class="btn btn-outline-primary w-100">
+                    Ir a filtros
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

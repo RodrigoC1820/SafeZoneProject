@@ -1,0 +1,770 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="SafeZoneDB_Final_2026_LimpiaModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AlertCategories">
+          <Key>
+            <PropertyRef Name="CategoryId" />
+          </Key>
+          <Property Name="CategoryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CategoryName" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime2" Precision="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AlertComments">
+          <Key>
+            <PropertyRef Name="CommentId" />
+          </Key>
+          <Property Name="CommentId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AlertId" Type="int" Nullable="false" />
+          <Property Name="UserId" Type="int" Nullable="false" />
+          <Property Name="CommentText" Type="nvarchar" MaxLength="600" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime2" Precision="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Alerts">
+          <Key>
+            <PropertyRef Name="AlertId" />
+          </Key>
+          <Property Name="AlertId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="120" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="800" />
+          <Property Name="Severity" Type="tinyint" Nullable="false" />
+          <Property Name="OccurredAt" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="CategoryId" Type="int" Nullable="false" />
+          <Property Name="StatusId" Type="int" Nullable="false" />
+          <Property Name="LocationId" Type="int" />
+          <Property Name="ReportedById" Type="int" Nullable="false" />
+          <Property Name="IsVerified" Type="bit" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="UpdatedAt" Type="datetime2" Precision="0" />
+          <Property Name="IsDeleted" Type="bit" Nullable="false" />
+          <Property Name="DeletedAt" Type="datetime2" Precision="0" />
+        </EntityType>
+        <EntityType Name="AlertStatuses">
+          <Key>
+            <PropertyRef Name="StatusId" />
+          </Key>
+          <Property Name="StatusId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="StatusName" Type="nvarchar" MaxLength="60" Nullable="false" />
+          <Property Name="IsFinal" Type="bit" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime2" Precision="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AuditLog">
+          <Key>
+            <PropertyRef Name="AuditId" />
+          </Key>
+          <Property Name="AuditId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EntityName" Type="nvarchar" MaxLength="60" Nullable="false" />
+          <Property Name="EntityId" Type="int" Nullable="false" />
+          <Property Name="Action" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="ChangedAt" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="ChangedBy" Type="nvarchar" MaxLength="120" />
+          <Property Name="OldValues" Type="nvarchar(max)" />
+          <Property Name="NewValues" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Locations">
+          <Key>
+            <PropertyRef Name="LocationId" />
+          </Key>
+          <Property Name="LocationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Sector" Type="nvarchar" MaxLength="120" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="250" />
+          <Property Name="AddressLine" Type="nvarchar" MaxLength="200" />
+          <Property Name="Latitude" Type="decimal" Precision="9" Scale="6" />
+          <Property Name="Longitude" Type="decimal" Precision="9" Scale="6" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime2" Precision="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="RoleId" />
+          </Key>
+          <Property Name="RoleId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RoleName" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime2" Precision="0" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RoleId" Type="int" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="120" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="160" Nullable="false" />
+          <Property Name="Phone" Type="nvarchar" MaxLength="30" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="UpdatedAt" Type="datetime2" Precision="0" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'SafeZoneDB_Final_2026_Limpia.dbo.vw_AlertsFull' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="vw_AlertsFull">
+          <Key>
+            <PropertyRef Name="AlertId" />
+            <PropertyRef Name="Title" />
+            <PropertyRef Name="Severity" />
+            <PropertyRef Name="OccurredAt" />
+            <PropertyRef Name="IsVerified" />
+            <PropertyRef Name="CreatedAt" />
+            <PropertyRef Name="IsDeleted" />
+            <PropertyRef Name="CategoryName" />
+            <PropertyRef Name="StatusName" />
+            <PropertyRef Name="ReportedByName" />
+            <PropertyRef Name="ReportedByEmail" />
+          </Key>
+          <Property Name="AlertId" Type="int" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="120" Nullable="false" />
+          <Property Name="Description" Type="nvarchar" MaxLength="800" />
+          <Property Name="Severity" Type="tinyint" Nullable="false" />
+          <Property Name="OccurredAt" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="IsVerified" Type="bit" Nullable="false" />
+          <Property Name="CreatedAt" Type="datetime2" Precision="0" Nullable="false" />
+          <Property Name="UpdatedAt" Type="datetime2" Precision="0" />
+          <Property Name="IsDeleted" Type="bit" Nullable="false" />
+          <Property Name="DeletedAt" Type="datetime2" Precision="0" />
+          <Property Name="CategoryName" Type="nvarchar" MaxLength="80" Nullable="false" />
+          <Property Name="StatusName" Type="nvarchar" MaxLength="60" Nullable="false" />
+          <Property Name="LocationSector" Type="nvarchar" MaxLength="120" />
+          <Property Name="ReportedByName" Type="nvarchar" MaxLength="120" Nullable="false" />
+          <Property Name="ReportedByEmail" Type="nvarchar" MaxLength="160" Nullable="false" />
+        </EntityType>
+        <!--Errores durante la generación:
+advertencia 6002: La tabla o vista 'SafeZoneDB_Final_2026_Limpia.dbo.vw_Dashboard_StatusCount' no tiene definida ninguna clave principal. Se ha inferido la clave y la definición se creado como una vista o tabla de solo lectura.-->
+        <EntityType Name="vw_Dashboard_StatusCount">
+          <Key>
+            <PropertyRef Name="StatusName" />
+          </Key>
+          <Property Name="StatusName" Type="nvarchar" MaxLength="60" Nullable="false" />
+          <Property Name="Total" Type="int" />
+        </EntityType>
+        <Association Name="FK_AlertComments_Alert">
+          <End Role="Alerts" Type="Self.Alerts" Multiplicity="1" />
+          <End Role="AlertComments" Type="Self.AlertComments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Alerts">
+              <PropertyRef Name="AlertId" />
+            </Principal>
+            <Dependent Role="AlertComments">
+              <PropertyRef Name="AlertId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AlertComments_User">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="AlertComments" Type="Self.AlertComments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="AlertComments">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Alerts_Category">
+          <End Role="AlertCategories" Type="Self.AlertCategories" Multiplicity="1" />
+          <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AlertCategories">
+              <PropertyRef Name="CategoryId" />
+            </Principal>
+            <Dependent Role="Alerts">
+              <PropertyRef Name="CategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Alerts_Location">
+          <End Role="Locations" Type="Self.Locations" Multiplicity="0..1" />
+          <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Locations">
+              <PropertyRef Name="LocationId" />
+            </Principal>
+            <Dependent Role="Alerts">
+              <PropertyRef Name="LocationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Alerts_ReportedBy">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="Alerts">
+              <PropertyRef Name="ReportedById" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Alerts_Status">
+          <End Role="AlertStatuses" Type="Self.AlertStatuses" Multiplicity="1" />
+          <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AlertStatuses">
+              <PropertyRef Name="StatusId" />
+            </Principal>
+            <Dependent Role="Alerts">
+              <PropertyRef Name="StatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Roles">
+          <End Role="Roles" Type="Self.Roles" Multiplicity="1" />
+          <End Role="Users" Type="Self.Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="RoleId" />
+            </Principal>
+            <Dependent Role="Users">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="sp_Alerts_CRUD" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Action" Type="nvarchar" Mode="In" />
+          <Parameter Name="AlertId" Type="int" Mode="In" />
+          <Parameter Name="Title" Type="nvarchar" Mode="In" />
+          <Parameter Name="Description" Type="nvarchar" Mode="In" />
+          <Parameter Name="Severity" Type="tinyint" Mode="In" />
+          <Parameter Name="OccurredAt" Type="datetime2" Mode="In" />
+          <Parameter Name="CategoryId" Type="int" Mode="In" />
+          <Parameter Name="StatusId" Type="int" Mode="In" />
+          <Parameter Name="LocationId" Type="int" Mode="In" />
+          <Parameter Name="ReportedById" Type="int" Mode="In" />
+          <Parameter Name="IsVerified" Type="bit" Mode="In" />
+        </Function>
+        <Function Name="sp_Users_CRUD" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="Action" Type="nvarchar" Mode="In" />
+          <Parameter Name="UserId" Type="int" Mode="In" />
+          <Parameter Name="RoleId" Type="int" Mode="In" />
+          <Parameter Name="FullName" Type="nvarchar" Mode="In" />
+          <Parameter Name="Email" Type="nvarchar" Mode="In" />
+          <Parameter Name="Phone" Type="nvarchar" Mode="In" />
+          <Parameter Name="IsActive" Type="bit" Mode="In" />
+        </Function>
+        <EntityContainer Name="SafeZoneDB_Final_2026_LimpiaModelStoreContainer">
+          <EntitySet Name="AlertCategories" EntityType="Self.AlertCategories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AlertComments" EntityType="Self.AlertComments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Alerts" EntityType="Self.Alerts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AlertStatuses" EntityType="Self.AlertStatuses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AuditLog" EntityType="Self.AuditLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Locations" EntityType="Self.Locations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="vw_AlertsFull" EntityType="Self.vw_AlertsFull" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vw_AlertsFull].[AlertId] AS [AlertId], 
+    [vw_AlertsFull].[Title] AS [Title], 
+    [vw_AlertsFull].[Description] AS [Description], 
+    [vw_AlertsFull].[Severity] AS [Severity], 
+    [vw_AlertsFull].[OccurredAt] AS [OccurredAt], 
+    [vw_AlertsFull].[IsVerified] AS [IsVerified], 
+    [vw_AlertsFull].[CreatedAt] AS [CreatedAt], 
+    [vw_AlertsFull].[UpdatedAt] AS [UpdatedAt], 
+    [vw_AlertsFull].[IsDeleted] AS [IsDeleted], 
+    [vw_AlertsFull].[DeletedAt] AS [DeletedAt], 
+    [vw_AlertsFull].[CategoryName] AS [CategoryName], 
+    [vw_AlertsFull].[StatusName] AS [StatusName], 
+    [vw_AlertsFull].[LocationSector] AS [LocationSector], 
+    [vw_AlertsFull].[ReportedByName] AS [ReportedByName], 
+    [vw_AlertsFull].[ReportedByEmail] AS [ReportedByEmail]
+    FROM [dbo].[vw_AlertsFull] AS [vw_AlertsFull]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="vw_Dashboard_StatusCount" EntityType="Self.vw_Dashboard_StatusCount" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [vw_Dashboard_StatusCount].[StatusName] AS [StatusName], 
+    [vw_Dashboard_StatusCount].[Total] AS [Total]
+    FROM [dbo].[vw_Dashboard_StatusCount] AS [vw_Dashboard_StatusCount]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_AlertComments_Alert" Association="Self.FK_AlertComments_Alert">
+            <End Role="Alerts" EntitySet="Alerts" />
+            <End Role="AlertComments" EntitySet="AlertComments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AlertComments_User" Association="Self.FK_AlertComments_User">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="AlertComments" EntitySet="AlertComments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Alerts_Category" Association="Self.FK_Alerts_Category">
+            <End Role="AlertCategories" EntitySet="AlertCategories" />
+            <End Role="Alerts" EntitySet="Alerts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Alerts_Location" Association="Self.FK_Alerts_Location">
+            <End Role="Locations" EntitySet="Locations" />
+            <End Role="Alerts" EntitySet="Alerts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Alerts_ReportedBy" Association="Self.FK_Alerts_ReportedBy">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Alerts" EntitySet="Alerts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Alerts_Status" Association="Self.FK_Alerts_Status">
+            <End Role="AlertStatuses" EntitySet="AlertStatuses" />
+            <End Role="Alerts" EntitySet="Alerts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="Users" EntitySet="Users" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="SafeZoneDB_Final_2026_LimpiaModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="AlertCategories">
+          <Key>
+            <PropertyRef Name="CategoryId" />
+          </Key>
+          <Property Name="CategoryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CategoryName" Type="String" MaxLength="80" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Alerts" Relationship="Self.FK_Alerts_Category" FromRole="AlertCategories" ToRole="Alerts" />
+        </EntityType>
+        <EntityType Name="AlertComments">
+          <Key>
+            <PropertyRef Name="CommentId" />
+          </Key>
+          <Property Name="CommentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AlertId" Type="Int32" Nullable="false" />
+          <Property Name="UserId" Type="Int32" Nullable="false" />
+          <Property Name="CommentText" Type="String" MaxLength="600" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Alerts" Relationship="Self.FK_AlertComments_Alert" FromRole="AlertComments" ToRole="Alerts" />
+          <NavigationProperty Name="Users" Relationship="Self.FK_AlertComments_User" FromRole="AlertComments" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="Alerts">
+          <Key>
+            <PropertyRef Name="AlertId" />
+          </Key>
+          <Property Name="AlertId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" MaxLength="120" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="800" FixedLength="false" Unicode="true" />
+          <Property Name="Severity" Type="Byte" Nullable="false" />
+          <Property Name="OccurredAt" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="CategoryId" Type="Int32" Nullable="false" />
+          <Property Name="StatusId" Type="Int32" Nullable="false" />
+          <Property Name="LocationId" Type="Int32" />
+          <Property Name="ReportedById" Type="Int32" Nullable="false" />
+          <Property Name="IsVerified" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="UpdatedAt" Type="DateTime" Precision="0" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <Property Name="DeletedAt" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="AlertCategories" Relationship="Self.FK_Alerts_Category" FromRole="Alerts" ToRole="AlertCategories" />
+          <NavigationProperty Name="AlertComments" Relationship="Self.FK_AlertComments_Alert" FromRole="Alerts" ToRole="AlertComments" />
+          <NavigationProperty Name="Locations" Relationship="Self.FK_Alerts_Location" FromRole="Alerts" ToRole="Locations" />
+          <NavigationProperty Name="Users" Relationship="Self.FK_Alerts_ReportedBy" FromRole="Alerts" ToRole="Users" />
+          <NavigationProperty Name="AlertStatuses" Relationship="Self.FK_Alerts_Status" FromRole="Alerts" ToRole="AlertStatuses" />
+        </EntityType>
+        <EntityType Name="AlertStatuses">
+          <Key>
+            <PropertyRef Name="StatusId" />
+          </Key>
+          <Property Name="StatusId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="StatusName" Type="String" MaxLength="60" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="IsFinal" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Alerts" Relationship="Self.FK_Alerts_Status" FromRole="AlertStatuses" ToRole="Alerts" />
+        </EntityType>
+        <EntityType Name="AuditLog">
+          <Key>
+            <PropertyRef Name="AuditId" />
+          </Key>
+          <Property Name="AuditId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EntityName" Type="String" MaxLength="60" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="EntityId" Type="Int32" Nullable="false" />
+          <Property Name="Action" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ChangedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="ChangedBy" Type="String" MaxLength="120" FixedLength="false" Unicode="true" />
+          <Property Name="OldValues" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="NewValues" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Locations">
+          <Key>
+            <PropertyRef Name="LocationId" />
+          </Key>
+          <Property Name="LocationId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Sector" Type="String" MaxLength="120" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="AddressLine" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Latitude" Type="Decimal" Precision="9" Scale="6" />
+          <Property Name="Longitude" Type="Decimal" Precision="9" Scale="6" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Alerts" Relationship="Self.FK_Alerts_Location" FromRole="Locations" ToRole="Alerts" />
+        </EntityType>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="RoleId" />
+          </Key>
+          <Property Name="RoleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RoleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Users" Relationship="Self.FK_Users_Roles" FromRole="Roles" ToRole="Users" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="UserId" />
+          </Key>
+          <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RoleId" Type="Int32" Nullable="false" />
+          <Property Name="FullName" Type="String" MaxLength="120" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="160" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="30" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="UpdatedAt" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="AlertComments" Relationship="Self.FK_AlertComments_User" FromRole="Users" ToRole="AlertComments" />
+          <NavigationProperty Name="Alerts" Relationship="Self.FK_Alerts_ReportedBy" FromRole="Users" ToRole="Alerts" />
+          <NavigationProperty Name="Roles" Relationship="Self.FK_Users_Roles" FromRole="Users" ToRole="Roles" />
+        </EntityType>
+        <EntityType Name="vw_AlertsFull">
+          <Key>
+            <PropertyRef Name="AlertId" />
+            <PropertyRef Name="Title" />
+            <PropertyRef Name="Severity" />
+            <PropertyRef Name="OccurredAt" />
+            <PropertyRef Name="IsVerified" />
+            <PropertyRef Name="CreatedAt" />
+            <PropertyRef Name="IsDeleted" />
+            <PropertyRef Name="CategoryName" />
+            <PropertyRef Name="StatusName" />
+            <PropertyRef Name="ReportedByName" />
+            <PropertyRef Name="ReportedByEmail" />
+          </Key>
+          <Property Name="AlertId" Type="Int32" Nullable="false" />
+          <Property Name="Title" Type="String" MaxLength="120" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description" Type="String" MaxLength="800" FixedLength="false" Unicode="true" />
+          <Property Name="Severity" Type="Byte" Nullable="false" />
+          <Property Name="OccurredAt" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="IsVerified" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="UpdatedAt" Type="DateTime" Precision="0" />
+          <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+          <Property Name="DeletedAt" Type="DateTime" Precision="0" />
+          <Property Name="CategoryName" Type="String" MaxLength="80" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="StatusName" Type="String" MaxLength="60" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="LocationSector" Type="String" MaxLength="120" FixedLength="false" Unicode="true" />
+          <Property Name="ReportedByName" Type="String" MaxLength="120" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="ReportedByEmail" Type="String" MaxLength="160" FixedLength="false" Unicode="true" Nullable="false" />
+        </EntityType>
+        <EntityType Name="vw_Dashboard_StatusCount">
+          <Key>
+            <PropertyRef Name="StatusName" />
+          </Key>
+          <Property Name="StatusName" Type="String" MaxLength="60" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Total" Type="Int32" />
+        </EntityType>
+        <Association Name="FK_Alerts_Category">
+          <End Role="AlertCategories" Type="Self.AlertCategories" Multiplicity="1" />
+          <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AlertCategories">
+              <PropertyRef Name="CategoryId" />
+            </Principal>
+            <Dependent Role="Alerts">
+              <PropertyRef Name="CategoryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AlertComments_Alert">
+          <End Role="Alerts" Type="Self.Alerts" Multiplicity="1" />
+          <End Role="AlertComments" Type="Self.AlertComments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Alerts">
+              <PropertyRef Name="AlertId" />
+            </Principal>
+            <Dependent Role="AlertComments">
+              <PropertyRef Name="AlertId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AlertComments_User">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="AlertComments" Type="Self.AlertComments" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="AlertComments">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Alerts_Location">
+          <End Role="Locations" Type="Self.Locations" Multiplicity="0..1" />
+          <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Locations">
+              <PropertyRef Name="LocationId" />
+            </Principal>
+            <Dependent Role="Alerts">
+              <PropertyRef Name="LocationId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Alerts_ReportedBy">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="UserId" />
+            </Principal>
+            <Dependent Role="Alerts">
+              <PropertyRef Name="ReportedById" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Alerts_Status">
+          <End Role="AlertStatuses" Type="Self.AlertStatuses" Multiplicity="1" />
+          <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AlertStatuses">
+              <PropertyRef Name="StatusId" />
+            </Principal>
+            <Dependent Role="Alerts">
+              <PropertyRef Name="StatusId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Users_Roles">
+          <End Role="Roles" Type="Self.Roles" Multiplicity="1" />
+          <End Role="Users" Type="Self.Users" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="RoleId" />
+            </Principal>
+            <Dependent Role="Users">
+              <PropertyRef Name="RoleId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="SafeZoneDB_Final_2026_LimpiaEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="AlertCategories" EntityType="Self.AlertCategories" />
+          <EntitySet Name="AlertComments" EntityType="Self.AlertComments" />
+          <EntitySet Name="Alerts" EntityType="Self.Alerts" />
+          <EntitySet Name="AlertStatuses" EntityType="Self.AlertStatuses" />
+          <EntitySet Name="AuditLog" EntityType="Self.AuditLog" />
+          <EntitySet Name="Locations" EntityType="Self.Locations" />
+          <EntitySet Name="Roles" EntityType="Self.Roles" />
+          <EntitySet Name="Users" EntityType="Self.Users" />
+          <EntitySet Name="vw_AlertsFull" EntityType="Self.vw_AlertsFull" />
+          <EntitySet Name="vw_Dashboard_StatusCount" EntityType="Self.vw_Dashboard_StatusCount" />
+          <AssociationSet Name="FK_Alerts_Category" Association="Self.FK_Alerts_Category">
+            <End Role="AlertCategories" EntitySet="AlertCategories" />
+            <End Role="Alerts" EntitySet="Alerts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AlertComments_Alert" Association="Self.FK_AlertComments_Alert">
+            <End Role="Alerts" EntitySet="Alerts" />
+            <End Role="AlertComments" EntitySet="AlertComments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AlertComments_User" Association="Self.FK_AlertComments_User">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="AlertComments" EntitySet="AlertComments" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Alerts_Location" Association="Self.FK_Alerts_Location">
+            <End Role="Locations" EntitySet="Locations" />
+            <End Role="Alerts" EntitySet="Alerts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Alerts_ReportedBy" Association="Self.FK_Alerts_ReportedBy">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="Alerts" EntitySet="Alerts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Alerts_Status" Association="Self.FK_Alerts_Status">
+            <End Role="AlertStatuses" EntitySet="AlertStatuses" />
+            <End Role="Alerts" EntitySet="Alerts" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Users_Roles" Association="Self.FK_Users_Roles">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="Users" EntitySet="Users" />
+          </AssociationSet>
+          <FunctionImport Name="sp_Alerts_CRUD" ReturnType="Collection(Decimal)">
+            <Parameter Name="Action" Mode="In" Type="String" />
+            <Parameter Name="AlertId" Mode="In" Type="Int32" />
+            <Parameter Name="Title" Mode="In" Type="String" />
+            <Parameter Name="Description" Mode="In" Type="String" />
+            <Parameter Name="Severity" Mode="In" Type="Byte" />
+            <Parameter Name="OccurredAt" Mode="In" Type="DateTime" />
+            <Parameter Name="CategoryId" Mode="In" Type="Int32" />
+            <Parameter Name="StatusId" Mode="In" Type="Int32" />
+            <Parameter Name="LocationId" Mode="In" Type="Int32" />
+            <Parameter Name="ReportedById" Mode="In" Type="Int32" />
+            <Parameter Name="IsVerified" Mode="In" Type="Boolean" />
+          </FunctionImport>
+          <FunctionImport Name="sp_Users_CRUD" ReturnType="Collection(Decimal)">
+            <Parameter Name="Action" Mode="In" Type="String" />
+            <Parameter Name="UserId" Mode="In" Type="Int32" />
+            <Parameter Name="RoleId" Mode="In" Type="Int32" />
+            <Parameter Name="FullName" Mode="In" Type="String" />
+            <Parameter Name="Email" Mode="In" Type="String" />
+            <Parameter Name="Phone" Mode="In" Type="String" />
+            <Parameter Name="IsActive" Mode="In" Type="Boolean" />
+          </FunctionImport>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="SafeZoneDB_Final_2026_LimpiaModelStoreContainer" CdmEntityContainer="SafeZoneDB_Final_2026_LimpiaEntities">
+          <EntitySetMapping Name="AlertCategories">
+            <EntityTypeMapping TypeName="SafeZoneDB_Final_2026_LimpiaModel.AlertCategories">
+              <MappingFragment StoreEntitySet="AlertCategories">
+                <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+                <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AlertComments">
+            <EntityTypeMapping TypeName="SafeZoneDB_Final_2026_LimpiaModel.AlertComments">
+              <MappingFragment StoreEntitySet="AlertComments">
+                <ScalarProperty Name="CommentId" ColumnName="CommentId" />
+                <ScalarProperty Name="AlertId" ColumnName="AlertId" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="CommentText" ColumnName="CommentText" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Alerts">
+            <EntityTypeMapping TypeName="SafeZoneDB_Final_2026_LimpiaModel.Alerts">
+              <MappingFragment StoreEntitySet="Alerts">
+                <ScalarProperty Name="AlertId" ColumnName="AlertId" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Severity" ColumnName="Severity" />
+                <ScalarProperty Name="OccurredAt" ColumnName="OccurredAt" />
+                <ScalarProperty Name="CategoryId" ColumnName="CategoryId" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="LocationId" ColumnName="LocationId" />
+                <ScalarProperty Name="ReportedById" ColumnName="ReportedById" />
+                <ScalarProperty Name="IsVerified" ColumnName="IsVerified" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="UpdatedAt" ColumnName="UpdatedAt" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="DeletedAt" ColumnName="DeletedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AlertStatuses">
+            <EntityTypeMapping TypeName="SafeZoneDB_Final_2026_LimpiaModel.AlertStatuses">
+              <MappingFragment StoreEntitySet="AlertStatuses">
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="StatusName" ColumnName="StatusName" />
+                <ScalarProperty Name="IsFinal" ColumnName="IsFinal" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AuditLog">
+            <EntityTypeMapping TypeName="SafeZoneDB_Final_2026_LimpiaModel.AuditLog">
+              <MappingFragment StoreEntitySet="AuditLog">
+                <ScalarProperty Name="AuditId" ColumnName="AuditId" />
+                <ScalarProperty Name="EntityName" ColumnName="EntityName" />
+                <ScalarProperty Name="EntityId" ColumnName="EntityId" />
+                <ScalarProperty Name="Action" ColumnName="Action" />
+                <ScalarProperty Name="ChangedAt" ColumnName="ChangedAt" />
+                <ScalarProperty Name="ChangedBy" ColumnName="ChangedBy" />
+                <ScalarProperty Name="OldValues" ColumnName="OldValues" />
+                <ScalarProperty Name="NewValues" ColumnName="NewValues" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Locations">
+            <EntityTypeMapping TypeName="SafeZoneDB_Final_2026_LimpiaModel.Locations">
+              <MappingFragment StoreEntitySet="Locations">
+                <ScalarProperty Name="LocationId" ColumnName="LocationId" />
+                <ScalarProperty Name="Sector" ColumnName="Sector" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="AddressLine" ColumnName="AddressLine" />
+                <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+                <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roles">
+            <EntityTypeMapping TypeName="SafeZoneDB_Final_2026_LimpiaModel.Roles">
+              <MappingFragment StoreEntitySet="Roles">
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="RoleName" ColumnName="RoleName" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="SafeZoneDB_Final_2026_LimpiaModel.Users">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="UpdatedAt" ColumnName="UpdatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_AlertsFull">
+            <EntityTypeMapping TypeName="SafeZoneDB_Final_2026_LimpiaModel.vw_AlertsFull">
+              <MappingFragment StoreEntitySet="vw_AlertsFull">
+                <ScalarProperty Name="AlertId" ColumnName="AlertId" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Severity" ColumnName="Severity" />
+                <ScalarProperty Name="OccurredAt" ColumnName="OccurredAt" />
+                <ScalarProperty Name="IsVerified" ColumnName="IsVerified" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="UpdatedAt" ColumnName="UpdatedAt" />
+                <ScalarProperty Name="IsDeleted" ColumnName="IsDeleted" />
+                <ScalarProperty Name="DeletedAt" ColumnName="DeletedAt" />
+                <ScalarProperty Name="CategoryName" ColumnName="CategoryName" />
+                <ScalarProperty Name="StatusName" ColumnName="StatusName" />
+                <ScalarProperty Name="LocationSector" ColumnName="LocationSector" />
+                <ScalarProperty Name="ReportedByName" ColumnName="ReportedByName" />
+                <ScalarProperty Name="ReportedByEmail" ColumnName="ReportedByEmail" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="vw_Dashboard_StatusCount">
+            <EntityTypeMapping TypeName="SafeZoneDB_Final_2026_LimpiaModel.vw_Dashboard_StatusCount">
+              <MappingFragment StoreEntitySet="vw_Dashboard_StatusCount">
+                <ScalarProperty Name="StatusName" ColumnName="StatusName" />
+                <ScalarProperty Name="Total" ColumnName="Total" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_Alerts_CRUD" FunctionName="SafeZoneDB_Final_2026_LimpiaModel.Store.sp_Alerts_CRUD" />
+          <FunctionImportMapping FunctionImportName="sp_Users_CRUD" FunctionName="SafeZoneDB_Final_2026_LimpiaModel.Store.sp_Users_CRUD" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

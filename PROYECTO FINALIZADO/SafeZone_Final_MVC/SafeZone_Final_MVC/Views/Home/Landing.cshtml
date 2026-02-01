@@ -1,0 +1,754 @@
+﻿@{
+    ViewBag.Title = "Inicio";
+    bool canCreate = User.IsInRole("Admin") || User.IsInRole("Moderador");
+}
+
+<style>
+    /* =========================
+       TIPOGRAFÍA + TAMAÑOS (Landing)
+       ========================= */
+    .sz-font {
+        font-family: "Inter", "Poppins", "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+        letter-spacing: .1px;
+    }
+
+    .sz-hero-title {
+        font-size: clamp(2.2rem, 3vw, 3.2rem);
+        font-weight: 800;
+        line-height: 1.05;
+        margin-bottom: .35rem;
+    }
+
+    .sz-hero-sub {
+        font-size: 1.15rem;
+        line-height: 1.65;
+    }
+
+    .sz-h3 {
+        font-size: 2rem;
+        font-weight: 800;
+        letter-spacing: .2px;
+    }
+
+    .sz-h4 {
+        font-size: 1.35rem;
+        font-weight: 800;
+        letter-spacing: .15px;
+    }
+
+    .sz-text {
+        font-size: 1.06rem;
+        line-height: 1.7;
+        color: rgba(255,255,255,.78);
+        margin-bottom: 0;
+    }
+
+    .sz-small {
+        font-size: 1rem;
+    }
+
+    .sz-icon-lg {
+        font-size: 1.5rem;
+        opacity: .95;
+    }
+
+    .sz-badge-lg {
+        font-size: .95rem;
+        padding: .55rem .85rem;
+    }
+
+    .sz-card-hover {
+        transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+        border: 1px solid rgba(32,49,90,.45);
+    }
+
+        .sz-card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(0,0,0,.25);
+            border-color: rgba(90,140,255,.45);
+        }
+
+    .sz-social {
+        font-weight: 700;
+        border-radius: 999px;
+        padding: .6rem .9rem;
+    }
+
+    .sz-divider {
+        border-color: rgba(32,49,90,.55);
+        opacity: 1;
+    }
+</style>
+
+<div class="container-fluid sz-font">
+
+    <!-- HERO -->
+    <div class="sz-card p-4 p-md-5 mb-4">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3 align-items-start">
+            <div>
+                <div class="sz-pill mb-3">
+                    <i class="fa-solid fa-shield-heart"></i> Solo Quito • Comunidad Safe
+                </div>
+
+                <h1 class="sz-hero-title">SafeZone</h1>
+
+                <p class="text-white-50 mb-4 sz-hero-sub" style="max-width: 760px;">
+                    Reporta alertas, consulta información de riesgo con tu microservicio y ayuda a que la comunidad
+                    se mantenga informada y segura.
+                </p>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-sz" href="@Url.Action("Index","Alerts")">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i> Ver Alertas
+                    </a>
+
+                    @if (canCreate)
+                    {
+                        <a class="btn btn-sz-outline" href="@Url.Action("Create","Alerts")"
+                           data-bs-toggle="tooltip" title="Disponible para Admin y Moderador">
+                            <i class="fa-solid fa-plus me-2"></i> Crear Alerta
+                        </a>
+                    }
+                    else
+                    {
+                        <button class="btn btn-sz-outline" disabled
+                                data-bs-toggle="tooltip" title="Solo Admin/Moderador pueden crear alertas">
+                            <i class="fa-solid fa-lock me-2"></i> Crear Alerta
+                        </button>
+                    }
+
+                    <a class="btn btn-sz-outline" href="#estadisticas">
+                        <i class="fa-solid fa-chart-column me-2"></i> Estadísticas
+                    </a>
+
+                    <a class="btn btn-sz-outline" href="#identidad">
+                        <i class="fa-solid fa-bullseye me-2"></i> Misión / Visión
+                    </a>
+
+                    <a class="btn btn-sz-outline" href="#contacto">
+                        <i class="fa-solid fa-address-card me-2"></i> Contacto
+                    </a>
+                </div>
+            </div>
+
+            <div class="d-none d-md-flex align-items-center">
+                <div class="sz-pill">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Tip: En “Detalles” consulta el riesgo del sector desde tu API
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ¿CÓMO FUNCIONA? -->
+    <div class="row g-3 mb-4">
+        <div class="col-12">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-circle-question me-2"></i>¿Cómo funciona SafeZone?</h4>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="sz-card p-4 h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="fa-solid fa-pen-to-square text-success"></i>
+                    <h6 class="m-0 fw-bold">1) Reporta / Gestiona</h6>
+                </div>
+                <p class="text-white-50 mb-0">
+                    Admin o Moderador crean alertas con categoría, estado, severidad y ubicación.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="sz-card p-4 h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="fa-solid fa-filter text-warning"></i>
+                    <h6 class="m-0 fw-bold">2) Filtra y revisa</h6>
+                </div>
+                <p class="text-white-50 mb-0">
+                    Todos pueden ver alertas y usar filtros para encontrar información rápidamente.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+            <div class="sz-card p-4 h-100">
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <i class="fa-solid fa-bolt text-info"></i>
+                    <h6 class="m-0 fw-bold">3) Consulta tu API</h6>
+                </div>
+                <p class="text-white-50 mb-0">
+                    En “Detalles” se consulta el microservicio de riesgo por sector y se muestra el resultado.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ROLES -->
+    <div class="row g-3 mb-4">
+        <div class="col-12">
+            <h4 class="fw-bold mb-3"><i class="fa-solid fa-users me-2"></i>Roles</h4>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="sz-card p-4 h-100">
+                <h6 class="fw-bold mb-2"><i class="fa-solid fa-crown me-2 text-warning"></i>Admin</h6>
+                <ul class="text-white-50 mb-0">
+                    <li>Crea alertas</li>
+                    <li>Edita / Elimina</li>
+                    <li>Gestiona estado y seguimiento</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="sz-card p-4 h-100">
+                <h6 class="fw-bold mb-2"><i class="fa-solid fa-user-shield me-2 text-info"></i>Moderador</h6>
+                <ul class="text-white-50 mb-0">
+                    <li>Crea alertas</li>
+                    <li>Edita / Actualiza estado</li>
+                    <li>Ayuda en verificación comunitaria</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-4">
+            <div class="sz-card p-4 h-100">
+                <h6 class="fw-bold mb-2"><i class="fa-solid fa-user me-2 text-success"></i>Ciudadano</h6>
+                <ul class="text-white-50 mb-0">
+                    <li>Ve alertas</li>
+                    <li>Filtra por categoría/estado/ubicación</li>
+                    <li>Consulta detalles y riesgo por sector</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- MISION / VISION / OBJETIVO -->
+    <section id="identidad" class="mt-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h3 class="mb-0 sz-h3">
+                <i class="fa-solid fa-bullseye me-2"></i> Nuestra Identidad
+            </h3>
+            <span class="badge rounded-pill text-bg-primary sz-badge-lg">
+                <i class="fa-solid fa-shield-heart me-1"></i> SafeZone Quito
+            </span>
+        </div>
+
+        <div class="row g-4">
+            <!-- Objetivo -->
+            <div class="col-12 col-lg-4">
+                <div class="sz-card p-4 h-100 sz-card-hover">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="fa-solid fa-bullseye sz-icon-lg"></i>
+                        <h4 class="m-0 sz-h4">Objetivo</h4>
+                    </div>
+                    <p class="sz-text">
+                        Brindar a la comunidad de Quito una plataforma clara y confiable para
+                        <b>reportar, consultar y dar seguimiento</b> a alertas por parroquia y sector,
+                        promoviendo prevención, atención oportuna y colaboración ciudadana.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Misión -->
+            <div class="col-12 col-lg-4">
+                <div class="sz-card p-4 h-100 sz-card-hover">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="fa-solid fa-flag sz-icon-lg"></i>
+                        <h4 class="m-0 sz-h4">Misión</h4>
+                    </div>
+                    <p class="sz-text">
+                        Conectar a las personas mediante alertas comunitarias en tiempo real,
+                        integrando ubicación, severidad y estado, y complementando con indicadores de riesgo (API)
+                        para apoyar decisiones rápidas y responsables.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Visión -->
+            <div class="col-12 col-lg-4">
+                <div class="sz-card p-4 h-100 sz-card-hover">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="fa-solid fa-eye sz-icon-lg"></i>
+                        <h4 class="m-0 sz-h4">Visión</h4>
+                    </div>
+                    <p class="sz-text">
+                        Ser la plataforma comunitaria referente en Quito para la gestión de alertas,
+                        reconocida por su <b>claridad, impacto social y apoyo a la seguridad</b>,
+                        fortaleciendo redes de cuidado y convirtiendo datos en acciones preventivas.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO / REDES -->
+    <section id="contacto" class="mt-5 mb-4">
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h3 class="mb-0 sz-h3">
+                <i class="fa-solid fa-address-card me-2"></i> Contacto
+            </h3>
+            <span class="text-white-50 sz-small">
+                Escríbenos y únete a la comunidad
+            </span>
+        </div>
+
+        <div class="sz-card p-4 sz-card-hover">
+            <div class="row g-4 align-items-center">
+                <div class="col-12 col-lg-7">
+                    <h4 class="sz-h4 mb-2">Conectemos por redes</h4>
+                    <p class="sz-text">
+                        Síguenos para ver alertas, tips de prevención y novedades del proyecto.
+                        Tu participación ayuda a construir una ciudad más informada y segura.
+                    </p>
+                </div>
+
+                <div class="col-12 col-lg-5">
+                    <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                        <a class="btn btn-outline-light sz-social" href="#" target="_blank" rel="noreferrer">
+                            <i class="fa-brands fa-instagram me-2"></i> @@safezone.quito_ec
+                        </a>
+                        <a class="btn btn-outline-light sz-social" href="#" target="_blank" rel="noreferrer">
+                            <i class="fa-brands fa-facebook me-2"></i> /SafeZoneQuitoEC
+                        </a>
+                        <a class="btn btn-outline-light sz-social" href="#" target="_blank" rel="noreferrer">
+                            <i class="fa-brands fa-tiktok me-2"></i> @@safezone.qt
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESTADÍSTICAS -->
+    <section id="estadisticas" class="mt-4">
+
+        <div class="d-flex align-items-center justify-content-between mb-3">
+            <h3 class="mb-0 sz-h3">
+                <i class="bi bi-bar-chart-line me-2"></i> Estadísticas
+            </h3>
+            <span class="badge rounded-pill text-bg-success sz-badge-lg">
+                <i class="bi bi-activity me-1"></i> Datos en vivo
+            </span>
+        </div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+
+                <!-- Filtros -->
+                <div class="row g-3 align-items-end">
+                    <div class="col-12 col-md-4">
+                        <label class="form-label">Desde</label>
+                        <input id="statFrom" type="date" class="form-control" />
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label">Hasta</label>
+                        <input id="statTo" type="date" class="form-control" />
+                    </div>
+                    <div class="col-12 col-md-4 d-flex gap-2">
+                        <button id="btnStats" class="btn btn-primary w-100">
+                            <i class="bi bi-funnel me-1"></i> Aplicar
+                        </button>
+                        <button id="btnStatsReset" class="btn btn-outline-secondary w-100">
+                            <i class="bi bi-arrow-counterclockwise me-1"></i> Limpiar
+                        </button>
+                    </div>
+                </div>
+
+                <hr class="my-4 sz-divider" />
+
+                <!-- Gráficos -->
+                <div class="row g-4">
+                    <div class="col-12 col-lg-7">
+                        <div class="p-3 rounded-4 border bg-body-tertiary">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-calendar3 me-2"></i> Alertas por mes
+                                </h5>
+                                <small class="text-muted">Tendencia</small>
+                            </div>
+                            <canvas id="chartByMonth" height="120"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-5">
+                        <div class="p-3 rounded-4 border bg-body-tertiary">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-geo-alt me-2"></i> Top 5 ubicaciones
+                                </h5>
+                                <small class="text-muted">Mayor incidencia</small>
+                            </div>
+                            <canvas id="chartTopLocations" height="140"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <div class="p-3 rounded-4 border bg-body-tertiary">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-calendar2-week me-2"></i> Alertas por año
+                                </h5>
+                                <small class="text-muted">Comparativo anual</small>
+                            </div>
+                            <canvas id="chartByYear" height="140"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-6">
+                        <div class="p-3 rounded-4 border bg-body-tertiary">
+                            <div class="d-flex align-items-center justify-content-between mb-2">
+                                <h5 class="mb-0">
+                                    <i class="bi bi-grid-1x2 me-2"></i> Alertas por año y categoría
+                                </h5>
+                                <small class="text-muted">Apilado por categoría</small>
+                            </div>
+                            <canvas id="chartAnnualByCategory" height="140"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <div id="statsMsg" class="alert alert-info d-none mb-0">
+                        <i class="bi bi-info-circle me-2"></i><span></span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTOS DE EMERGENCIA -->
+    <hr class="my-4" />
+
+    <div class="container pb-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+                    <div>
+                        <h4 class="mb-1">
+                            <i class="fa-solid fa-phone-volume"></i> Contactos de Emergencia
+                        </h4>
+                        <small class="text-muted">Haz clic en una tarjeta para ver los números.</small>
+                    </div>
+                    <span class="badge rounded-pill bg-danger">Urgente</span>
+                </div>
+
+                <div class="row g-3 mt-2">
+
+                    <!-- ECU 911 -->
+                    <div class="col-12 col-md-4">
+                        <button type="button"
+                                class="btn p-0 w-100 text-start"
+                                data-bs-toggle="modal"
+                                data-bs-target="#emergencyModal"
+                                data-title="ECU 911"
+                                data-lines="Emergencias (ECU 911): 911|Ambulancia / Policía / Bomberos: 911">
+                            <div class="card h-100 shadow-sm">
+                                <img src="~/Content/img/ecu911.jpg"
+                                     class="card-img-top"
+                                     alt="ECU 911"
+                                     style="height:200px;object-fit:cover;" />
+                                <div class="card-body">
+                                    <h5 class="card-title mb-1">ECU 911</h5>
+                                    <p class="card-text text-muted mb-0">Emergencias generales en Quito.</p>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Centros de salud -->
+                    <div class="col-12 col-md-4">
+                        <button type="button"
+                                class="btn p-0 w-100 text-start"
+                                data-bs-toggle="modal"
+                                data-bs-target="#emergencyModal"
+                                data-title="Centros de Salud"
+                                data-lines="Salud (MSP): 171 (opción salud)|Emergencias: 911">
+                            <div class="card h-100 shadow-sm">
+                                <img src="~/Content/img/salud.jpg"
+                                     class="card-img-top"
+                                     alt="Centros de Salud"
+                                     style="height:200px;object-fit:cover;" />
+                                <div class="card-body">
+                                    <h5 class="card-title mb-1">Centros de Salud</h5>
+                                    <p class="card-text text-muted mb-0">Información y apoyo médico.</p>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+
+                    <!-- Bomberos -->
+                    <div class="col-12 col-md-4">
+                        <button type="button"
+                                class="btn p-0 w-100 text-start"
+                                data-bs-toggle="modal"
+                                data-bs-target="#emergencyModal"
+                                data-title="Bomberos"
+                                data-lines="Bomberos: 911|Emergencias: 911">
+                            <div class="card h-100 shadow-sm">
+                                <img src="~/Content/img/bomberos.jpg"
+                                     class="card-img-top"
+                                     alt="Bomberos"
+                                     style="height:200px;object-fit:cover;" />
+                                <div class="card-body">
+                                    <h5 class="card-title mb-1">Bomberos</h5>
+                                    <p class="card-text text-muted mb-0">Incendios, rescate, emergencias.</p>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Bootstrap 5 (ÚNICO) -->
+    <div class="modal fade" id="emergencyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="emModalTitle">Números</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <ul class="list-group" id="emModalList"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Accesos rápidos (Ubicaciones / Mapa) -->
+    <div class="position-sticky bottom-0 pb-3" style="z-index: 1020;">
+        <div class="card shadow-sm border-0 sz-quickbar">
+            <div class="card-body py-2 d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div class="small text-muted">
+                    Accesos rápidos
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="@Url.Action("Index","Locations")" class="btn btn-sm btn-outline-info">
+                        🧭 Ubicaciones
+                    </a>
+
+                    <a href="@Url.Action("Index","Map")" class="btn btn-sm btn-outline-info">
+                        🗺️ Mapa
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <script>
+        // Tooltips Bootstrap 5
+        (function () {
+            if (!window.bootstrap) return;
+            document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach(function (el) {
+                new bootstrap.Tooltip(el);
+            });
+        })();
+
+        // Modal de emergencias
+        (function () {
+            const modal = document.getElementById('emergencyModal');
+            if (!modal) return;
+
+            modal.addEventListener('show.bs.modal', function (event) {
+                const btn = event.relatedTarget;
+                if (!btn) return;
+
+                const title = btn.getAttribute('data-title') || 'Números';
+                const linesRaw = btn.getAttribute('data-lines') || '';
+                const lines = linesRaw.split('|').map(x => x.trim()).filter(Boolean);
+
+                const titleEl = modal.querySelector('#emModalTitle');
+                const listEl = modal.querySelector('#emModalList');
+
+                if (titleEl) titleEl.textContent = title;
+
+                if (listEl) {
+                    listEl.innerHTML = '';
+                    lines.forEach(line => {
+                        const li = document.createElement('li');
+                        li.className = 'list-group-item d-flex justify-content-between align-items-center';
+                        li.innerHTML = `<span>${line}</span>`;
+                        listEl.appendChild(li);
+                    });
+                }
+            });
+        })();
+
+        // Charts
+        (function () {
+            if (typeof Chart === "undefined") return;
+
+            let chartMonth = null;
+            let chartTop = null;
+            let chartYear = null;
+            let chartAnnual = null;
+
+            function setMsg(type, text) {
+                const box = document.getElementById("statsMsg");
+                if (!box) return;
+                box.className = "alert alert-" + type;
+                const span = box.querySelector("span");
+                if (span) span.textContent = text;
+                box.classList.remove("d-none");
+            }
+
+            function hideMsg() {
+                const box = document.getElementById("statsMsg");
+                if (!box) return;
+                box.classList.add("d-none");
+            }
+
+            function todayISO() {
+                const d = new Date();
+                const mm = String(d.getMonth() + 1).padStart(2, '0');
+                const dd = String(d.getDate()).padStart(2, '0');
+                return `${d.getFullYear()}-${mm}-${dd}`;
+            }
+
+            function firstDayOfYearISO() {
+                const d = new Date();
+                return `${d.getFullYear()}-01-01`;
+            }
+
+            function qs(params) {
+                const sp = new URLSearchParams(params);
+                return sp.toString();
+            }
+
+            async function loadStats() {
+                hideMsg();
+
+                const fromEl = document.getElementById("statFrom");
+                const toEl = document.getElementById("statTo");
+                if (!fromEl || !toEl) return;
+
+                const from = fromEl.value;
+                const to = toEl.value;
+
+                if (from && to && from > to) {
+                    setMsg("warning", "La fecha 'Desde' no puede ser mayor que 'Hasta'.");
+                    return;
+                }
+
+                try {
+                    setMsg("info", "Cargando estadísticas...");
+
+                    const urlMonth = '@Url.Action("AlertsByMonth", "Stats")' + "?" + qs({ from, to });
+                    const urlTop = '@Url.Action("TopLocations", "Stats")' + "?" + qs({ from, to });
+                    const urlYear = '@Url.Action("AlertsByYear", "Stats")' + "?" + qs({ from, to });
+                    const urlAnnual = '@Url.Action("AnnualByCategory", "Stats")' + "?" + qs({ from, to });
+
+                    const [resMonth, resTop, resYear, resAnnual] = await Promise.all([
+                        fetch(urlMonth),
+                        fetch(urlTop),
+                        fetch(urlYear),
+                        fetch(urlAnnual)
+                    ]);
+
+                    if (!resMonth.ok || !resTop.ok || !resYear.ok || !resAnnual.ok) {
+                        throw new Error("No se pudo obtener datos (verifica StatsController).");
+                    }
+
+                    const dataMonth = await resMonth.json();
+                    const dataTop = await resTop.json();
+                    const dataYear = await resYear.json();
+                    const dataAnnual = await resAnnual.json();
+
+                    // By Month
+                    const ctx1 = document.getElementById("chartByMonth");
+                    if (ctx1) {
+                        if (chartMonth) chartMonth.destroy();
+                        chartMonth = new Chart(ctx1, {
+                            type: 'line',
+                            data: {
+                                labels: dataMonth.labels,
+                                datasets: [{
+                                    label: 'Alertas',
+                                    data: dataMonth.values,
+                                    tension: 0.35,
+                                    fill: true
+                                }]
+                            },
+                            options: { responsive: true, plugins: { legend: { display: true } }, scales: { y: { beginAtZero: true } } }
+                        });
+                    }
+
+                    // Top Locations
+                    const ctx2 = document.getElementById("chartTopLocations");
+                    if (ctx2) {
+                        if (chartTop) chartTop.destroy();
+                        chartTop = new Chart(ctx2, {
+                            type: 'bar',
+                            data: { labels: dataTop.labels, datasets: [{ label: 'Alertas', data: dataTop.values }] },
+                            options: { responsive: true, plugins: { legend: { display: true } }, scales: { y: { beginAtZero: true } } }
+                        });
+                    }
+
+                    // By Year
+                    const ctx3 = document.getElementById("chartByYear");
+                    if (ctx3) {
+                        if (chartYear) chartYear.destroy();
+                        chartYear = new Chart(ctx3, {
+                            type: 'bar',
+                            data: { labels: dataYear.labels, datasets: [{ label: 'Alertas (Año)', data: dataYear.values }] },
+                            options: { responsive: true, plugins: { legend: { display: true } }, scales: { y: { beginAtZero: true } } }
+                        });
+                    }
+
+                    // Annual By Category (STACKED)
+                    const ctx4 = document.getElementById("chartAnnualByCategory");
+                    if (ctx4) {
+                        if (chartAnnual) chartAnnual.destroy();
+                        chartAnnual = new Chart(ctx4, {
+                            type: 'bar',
+                            data: { labels: dataAnnual.labels, datasets: dataAnnual.datasets },
+                            options: {
+                                responsive: true,
+                                plugins: { legend: { display: true } },
+                                scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } }
+                            }
+                        });
+                    }
+
+                    setMsg("success", "Estadísticas actualizadas.");
+                    setTimeout(hideMsg, 1500);
+
+                } catch (e) {
+                    setMsg("danger", "Error: " + e.message);
+                }
+            }
+
+            const fromEl = document.getElementById("statFrom");
+            const toEl = document.getElementById("statTo");
+            if (fromEl && toEl) {
+                fromEl.value = firstDayOfYearISO();
+                toEl.value = todayISO();
+            }
+
+            const btn = document.getElementById("btnStats");
+            const reset = document.getElementById("btnStatsReset");
+
+            if (btn) btn.addEventListener("click", loadStats);
+            if (reset) reset.addEventListener("click", function () {
+                if (fromEl && toEl) {
+                    fromEl.value = firstDayOfYearISO();
+                    toEl.value = todayISO();
+                }
+                loadStats();
+            });
+
+            loadStats();
+        })();
+    </script>
+}

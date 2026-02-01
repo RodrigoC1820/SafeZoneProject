@@ -1,0 +1,274 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\views\\alerts\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\views\\alerts\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\controllers\\statscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\controllers\\statscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\views\\stats\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\views\\stats\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\models\\statsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\models\\statsviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\views\\alerts\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\views\\alerts\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\content\\safezone.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\content\\safezone.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\app_start\\bundleconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\app_start\\bundleconfig.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\views\\alerts\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\views\\alerts\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\controllers\\alertscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\controllers\\alertscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\models\\models\\zonariesgoresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\models\\models\\zonariesgoresult.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\models\\safezonemodel.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\models\\safezonemodel.edmx||{C99AEA30-8E36-4515-B76F-496F5A48A6AA}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\web.config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\views\\alerts\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\views\\alerts\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|c:\\users\\rodri\\source\\repos\\safezone_final_mvc\\safezone_final_mvc\\views\\alerts\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F33D1BA2-E5EB-4858-9529-647ABE9A9CA2}|SafeZone_Final_MVC\\SafeZone_Final_MVC.csproj|solutionrelative:safezone_final_mvc\\views\\alerts\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 10,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "StatsViewModel.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Models\\StatsViewModel.cs",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Models\\StatsViewModel.cs",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Models\\StatsViewModel.cs",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Models\\StatsViewModel.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T14:26:54.901Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Stats\\Index.cshtml",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Views\\Stats\\Index.cshtml",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Stats\\Index.cshtml",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Views\\Stats\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAIgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T14:18:59.879Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "StatsController.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Controllers\\StatsController.cs",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Controllers\\StatsController.cs",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Controllers\\StatsController.cs",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Controllers\\StatsController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T14:17:51.65Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "safezone.css",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Content\\safezone.css",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Content\\safezone.css",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Content\\safezone.css",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Content\\safezone.css",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAgwJgAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-01-26T13:52:42.141Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ZonaRiesgoResult.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Models\\Models\\ZonaRiesgoResult.cs",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Models\\Models\\ZonaRiesgoResult.cs",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Models\\Models\\ZonaRiesgoResult.cs",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Models\\Models\\ZonaRiesgoResult.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T11:07:17.416Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Web.config",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Web.config",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Web.config",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Web.config",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Web.config",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000601|",
+              "WhenOpened": "2026-01-26T11:00:29.588Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Alerts\\Delete.cshtml",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Views\\Alerts\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Alerts\\Delete.cshtml",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Views\\Alerts\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T10:51:37.726Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Alerts\\Details.cshtml",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Views\\Alerts\\Details.cshtml",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Alerts\\Details.cshtml",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Views\\Alerts\\Details.cshtml",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAgwIYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T10:51:12.899Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Alerts\\Edit.cshtml",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Views\\Alerts\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Alerts\\Edit.cshtml",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Views\\Alerts\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T10:50:41.812Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Alerts\\Create.cshtml",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Views\\Alerts\\Create.cshtml",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Alerts\\Create.cshtml",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Views\\Alerts\\Create.cshtml",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAIwF0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T10:50:13.798Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Alerts\\Index.cshtml",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Views\\Alerts\\Index.cshtml",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Alerts\\Index.cshtml",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Views\\Alerts\\Index.cshtml",
+              "ViewState": "AgIAAKYAAAAAAAAAAAAgwMkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T10:49:04.093Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "BundleConfig.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\App_Start\\BundleConfig.cs",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\App_Start\\BundleConfig.cs",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\App_Start\\BundleConfig.cs",
+              "RelativeToolTip": "SafeZone_Final_MVC\\App_Start\\BundleConfig.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T13:53:33.275Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-01-26T10:42:56.054Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AlertsController.cs",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Controllers\\AlertsController.cs",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Controllers\\AlertsController.cs",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Controllers\\AlertsController.cs",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Controllers\\AlertsController.cs",
+              "ViewState": "AgIAAAUBAAAAAAAAAAAqwCgBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-01-26T10:35:12.634Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "SafeZoneModel.edmx [Diagram1]",
+              "DocumentMoniker": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Models\\SafeZoneModel.edmx",
+              "RelativeDocumentMoniker": "SafeZone_Final_MVC\\Models\\SafeZoneModel.edmx",
+              "ToolTip": "C:\\Users\\rodri\\source\\repos\\SafeZone_Final_MVC\\SafeZone_Final_MVC\\Models\\SafeZoneModel.edmx [Diagram1]",
+              "RelativeToolTip": "SafeZone_Final_MVC\\Models\\SafeZoneModel.edmx [Diagram1]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001116|",
+              "WhenOpened": "2026-01-26T10:31:25.034Z",
+              "EditorCaption": " [Diagram1]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

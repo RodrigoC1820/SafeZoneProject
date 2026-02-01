@@ -1,0 +1,460 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="SafeZoneDB_Quito_2026Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="AlertCategories">
+    <Key>
+      <PropertyRef Name="CategoryId" />
+    </Key>
+    <Property Name="CategoryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CategoryName" Type="String" MaxLength="60" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="IsActive" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="Alerts" Relationship="Self.FK_Alerts_Category" FromRole="AlertCategories" ToRole="Alerts" />
+  </EntityType>
+  <EntityType Name="Alerts">
+    <Key>
+      <PropertyRef Name="AlertId" />
+    </Key>
+    <Property Name="AlertId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Title" Type="String" MaxLength="120" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Description" Type="String" MaxLength="800" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Severity" Type="Byte" Nullable="false" />
+    <Property Name="OccurredAt" Type="DateTime" Precision="7" />
+    <Property Name="CategoryId" Type="Int32" Nullable="false" />
+    <Property Name="StatusId" Type="Int32" Nullable="false" />
+    <Property Name="LocationId" Type="Int32" Nullable="false" />
+    <Property Name="ReportedById" Type="Int32" Nullable="false" />
+    <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
+    <Property Name="UpdatedAt" Type="DateTime" Nullable="false" Precision="7" />
+    <Property Name="IsDeleted" Type="Boolean" Nullable="false" />
+    <Property Name="DeletedAt" Type="DateTime" Precision="7" />
+    <NavigationProperty Name="AlertCategories" Relationship="Self.FK_Alerts_Category" FromRole="Alerts" ToRole="AlertCategories" />
+    <NavigationProperty Name="Locations" Relationship="Self.FK_Alerts_Location" FromRole="Alerts" ToRole="Locations" />
+    <NavigationProperty Name="AlertStatuses" Relationship="Self.FK_Alerts_Status" FromRole="Alerts" ToRole="AlertStatuses" />
+    <NavigationProperty Name="Users" Relationship="Self.FK_Alerts_User" FromRole="Alerts" ToRole="Users" />
+    <NavigationProperty Name="AlertComments" Relationship="SafeZoneDB_Quito_2026Model.FK_AlertComments_Alerts" FromRole="Alerts" ToRole="AlertComments" />
+    <NavigationProperty Name="AlertFollowers" Relationship="SafeZoneDB_Quito_2026Model.FK_AlertFollowers_Alerts" FromRole="Alerts" ToRole="AlertFollowers" />
+  </EntityType>
+  <EntityType Name="AlertStatuses">
+    <Key>
+      <PropertyRef Name="StatusId" />
+    </Key>
+    <Property Name="StatusId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="StatusName" Type="String" MaxLength="40" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="IsActive" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="Alerts" Relationship="Self.FK_Alerts_Status" FromRole="AlertStatuses" ToRole="Alerts" />
+  </EntityType>
+  <EntityType Name="AuditLog">
+    <Key>
+      <PropertyRef Name="AuditId" />
+    </Key>
+    <Property Name="AuditId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="TableName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ActionName" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="KeyValue" Type="String" MaxLength="80" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ChangedAt" Type="DateTime" Nullable="false" Precision="7" />
+    <Property Name="ChangedById" Type="Int32" />
+    <Property Name="Details" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="Locations">
+    <Key>
+      <PropertyRef Name="LocationId" />
+    </Key>
+    <Property Name="LocationId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ParishId" Type="Int32" Nullable="false" />
+    <Property Name="Sector" Type="String" MaxLength="120" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="Latitude" Type="Decimal" Precision="9" Scale="6" />
+    <Property Name="Longitude" Type="Decimal" Precision="9" Scale="6" />
+    <Property Name="IsActive" Type="Boolean" Nullable="false" />
+    <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
+    <NavigationProperty Name="Alerts" Relationship="Self.FK_Alerts_Location" FromRole="Locations" ToRole="Alerts" />
+    <NavigationProperty Name="Parishes" Relationship="Self.FK_Locations_Parish" FromRole="Locations" ToRole="Parishes" />
+    <NavigationProperty Name="QuitoParishes" Relationship="Self.FK_Locations_QuitoParishes" FromRole="Locations" ToRole="QuitoParishes" />
+  </EntityType>
+  <EntityType Name="Parishes">
+    <Key>
+      <PropertyRef Name="ParishId" />
+    </Key>
+    <Property Name="ParishId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ParishName" Type="String" MaxLength="80" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ParishType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="IsActive" Type="Boolean" Nullable="false" />
+    <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
+    <NavigationProperty Name="Locations" Relationship="Self.FK_Locations_Parish" FromRole="Parishes" ToRole="Locations" />
+  </EntityType>
+  <EntityType Name="QuitoParishes">
+    <Key>
+      <PropertyRef Name="ParishId" />
+    </Key>
+    <Property Name="ParishId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ParishName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ParishType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="IsActive" Type="Boolean" Nullable="false" />
+    <NavigationProperty Name="Locations" Relationship="Self.FK_Locations_QuitoParishes" FromRole="QuitoParishes" ToRole="Locations" />
+  </EntityType>
+  <EntityType Name="Roles">
+    <Key>
+      <PropertyRef Name="RoleId" />
+    </Key>
+    <Property Name="RoleId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RoleName" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Users" Relationship="Self.UserRoles" FromRole="Roles" ToRole="Users" />
+  </EntityType>
+  <EntityType Name="sysdiagrams">
+    <Key>
+      <PropertyRef Name="diagram_id" />
+    </Key>
+    <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="principal_id" Type="Int32" Nullable="false" />
+    <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="version" Type="Int32" />
+    <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+  </EntityType>
+  <EntityType Name="Users">
+    <Key>
+      <PropertyRef Name="UserId" />
+    </Key>
+    <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FullName" Type="String" MaxLength="120" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="120" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="PasswordHash" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="IsActive" Type="Boolean" Nullable="false" />
+    <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
+    <NavigationProperty Name="Alerts" Relationship="Self.FK_Alerts_User" FromRole="Users" ToRole="Alerts" />
+    <NavigationProperty Name="Roles" Relationship="Self.UserRoles" FromRole="Users" ToRole="Roles" />
+    <NavigationProperty Name="AlertComments" Relationship="SafeZoneDB_Quito_2026Model.FK_AlertComments_Users" FromRole="Users" ToRole="AlertComments" />
+    <NavigationProperty Name="AlertFollowers" Relationship="SafeZoneDB_Quito_2026Model.FK_AlertFollowers_Users" FromRole="Users" ToRole="AlertFollowers" />
+  </EntityType>
+  <Association Name="FK_Alerts_Category">
+    <End Role="AlertCategories" Type="Self.AlertCategories" Multiplicity="1" />
+    <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AlertCategories">
+        <PropertyRef Name="CategoryId" />
+      </Principal>
+      <Dependent Role="Alerts">
+        <PropertyRef Name="CategoryId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Alerts_Location">
+    <End Role="Locations" Type="Self.Locations" Multiplicity="1" />
+    <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Locations">
+        <PropertyRef Name="LocationId" />
+      </Principal>
+      <Dependent Role="Alerts">
+        <PropertyRef Name="LocationId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Alerts_Status">
+    <End Role="AlertStatuses" Type="Self.AlertStatuses" Multiplicity="1" />
+    <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AlertStatuses">
+        <PropertyRef Name="StatusId" />
+      </Principal>
+      <Dependent Role="Alerts">
+        <PropertyRef Name="StatusId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Alerts_User">
+    <End Role="Users" Type="Self.Users" Multiplicity="1" />
+    <End Role="Alerts" Type="Self.Alerts" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="UserId" />
+      </Principal>
+      <Dependent Role="Alerts">
+        <PropertyRef Name="ReportedById" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Locations_Parish">
+    <End Role="Parishes" Type="Self.Parishes" Multiplicity="1" />
+    <End Role="Locations" Type="Self.Locations" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Parishes">
+        <PropertyRef Name="ParishId" />
+      </Principal>
+      <Dependent Role="Locations">
+        <PropertyRef Name="ParishId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_Locations_QuitoParishes">
+    <End Role="QuitoParishes" Type="Self.QuitoParishes" Multiplicity="1" />
+    <End Role="Locations" Type="Self.Locations" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="QuitoParishes">
+        <PropertyRef Name="ParishId" />
+      </Principal>
+      <Dependent Role="Locations">
+        <PropertyRef Name="ParishId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="UserRoles">
+    <End Role="Roles" Type="Self.Roles" Multiplicity="*" />
+    <End Role="Users" Type="Self.Users" Multiplicity="*" />
+  </Association>
+  <EntityContainer Name="SafeZoneDB_Quito_2026Entities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="AlertCategories" EntityType="Self.AlertCategories" />
+    <EntitySet Name="Alerts" EntityType="Self.Alerts" />
+    <EntitySet Name="AlertStatuses" EntityType="Self.AlertStatuses" />
+    <EntitySet Name="AuditLog" EntityType="Self.AuditLog" />
+    <EntitySet Name="Locations" EntityType="Self.Locations" />
+    <EntitySet Name="Parishes" EntityType="Self.Parishes" />
+    <EntitySet Name="QuitoParishes" EntityType="Self.QuitoParishes" />
+    <EntitySet Name="Roles" EntityType="Self.Roles" />
+    <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+    <EntitySet Name="Users" EntityType="Self.Users" />
+    <AssociationSet Name="FK_Alerts_Category" Association="Self.FK_Alerts_Category">
+      <End Role="AlertCategories" EntitySet="AlertCategories" />
+      <End Role="Alerts" EntitySet="Alerts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Alerts_Location" Association="Self.FK_Alerts_Location">
+      <End Role="Locations" EntitySet="Locations" />
+      <End Role="Alerts" EntitySet="Alerts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Alerts_Status" Association="Self.FK_Alerts_Status">
+      <End Role="AlertStatuses" EntitySet="AlertStatuses" />
+      <End Role="Alerts" EntitySet="Alerts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Alerts_User" Association="Self.FK_Alerts_User">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="Alerts" EntitySet="Alerts" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Locations_Parish" Association="Self.FK_Locations_Parish">
+      <End Role="Parishes" EntitySet="Parishes" />
+      <End Role="Locations" EntitySet="Locations" />
+    </AssociationSet>
+    <AssociationSet Name="FK_Locations_QuitoParishes" Association="Self.FK_Locations_QuitoParishes">
+      <End Role="QuitoParishes" EntitySet="QuitoParishes" />
+      <End Role="Locations" EntitySet="Locations" />
+    </AssociationSet>
+    <AssociationSet Name="UserRoles" Association="Self.UserRoles">
+      <End Role="Roles" EntitySet="Roles" />
+      <End Role="Users" EntitySet="Users" />
+    </AssociationSet>
+    <FunctionImport Name="sp_Alerts_Create" ReturnType="Collection(Decimal)">
+      <Parameter Name="Title" Mode="In" Type="String" />
+      <Parameter Name="Description" Mode="In" Type="String" />
+      <Parameter Name="Severity" Mode="In" Type="Byte" />
+      <Parameter Name="OccurredAt" Mode="In" Type="DateTime" />
+      <Parameter Name="CategoryId" Mode="In" Type="Int32" />
+      <Parameter Name="StatusId" Mode="In" Type="Int32" />
+      <Parameter Name="LocationId" Mode="In" Type="Int32" />
+      <Parameter Name="ReportedById" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_Alerts_Search" ReturnType="Collection(SafeZoneDB_Quito_2026Model.sp_Alerts_Search_Result)">
+      <Parameter Name="Q" Mode="In" Type="String" />
+      <Parameter Name="CategoryId" Mode="In" Type="Int32" />
+      <Parameter Name="StatusId" Mode="In" Type="Int32" />
+      <Parameter Name="ParishId" Mode="In" Type="Int32" />
+      <Parameter Name="FromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="ToDate" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="sp_Alerts_SoftDelete">
+      <Parameter Name="AlertId" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_Alerts_Update">
+      <Parameter Name="AlertId" Mode="In" Type="Int32" />
+      <Parameter Name="Title" Mode="In" Type="String" />
+      <Parameter Name="Description" Mode="In" Type="String" />
+      <Parameter Name="Severity" Mode="In" Type="Byte" />
+      <Parameter Name="OccurredAt" Mode="In" Type="DateTime" />
+      <Parameter Name="CategoryId" Mode="In" Type="Int32" />
+      <Parameter Name="StatusId" Mode="In" Type="Int32" />
+      <Parameter Name="LocationId" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_alterdiagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="version" Mode="In" Type="Int32" />
+      <Parameter Name="definition" Mode="In" Type="Binary" />
+    </FunctionImport>
+    <FunctionImport Name="sp_creatediagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="version" Mode="In" Type="Int32" />
+      <Parameter Name="definition" Mode="In" Type="Binary" />
+    </FunctionImport>
+    <FunctionImport Name="sp_dropdiagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(SafeZoneDB_Quito_2026Model.sp_helpdiagramdefinition_Result)">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(SafeZoneDB_Quito_2026Model.sp_helpdiagrams_Result)">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="sp_renamediagram">
+      <Parameter Name="diagramname" Mode="In" Type="String" />
+      <Parameter Name="owner_id" Mode="In" Type="Int32" />
+      <Parameter Name="new_diagramname" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="sp_Stats_AlertsByMonth" ReturnType="Collection(SafeZoneDB_Quito_2026Model.sp_Stats_AlertsByMonth_Result)">
+      <Parameter Name="FromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="ToDate" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="sp_Stats_Top5Parishes" ReturnType="Collection(SafeZoneDB_Quito_2026Model.sp_Stats_Top5Parishes_Result)">
+      <Parameter Name="FromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="ToDate" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="sp_upgraddiagrams" />
+    <EntitySet Name="AlertComments" EntityType="SafeZoneDB_Quito_2026Model.AlertComments" />
+    <EntitySet Name="AlertFollowers" EntityType="SafeZoneDB_Quito_2026Model.AlertFollowers" />
+    <EntitySet Name="vw_AlertsFull" EntityType="SafeZoneDB_Quito_2026Model.vw_AlertsFull" />
+    <AssociationSet Name="FK_AlertComments_Alerts" Association="SafeZoneDB_Quito_2026Model.FK_AlertComments_Alerts">
+      <End Role="Alerts" EntitySet="Alerts" />
+      <End Role="AlertComments" EntitySet="AlertComments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AlertComments_Users" Association="SafeZoneDB_Quito_2026Model.FK_AlertComments_Users">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="AlertComments" EntitySet="AlertComments" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AlertFollowers_Alerts" Association="SafeZoneDB_Quito_2026Model.FK_AlertFollowers_Alerts">
+      <End Role="Alerts" EntitySet="Alerts" />
+      <End Role="AlertFollowers" EntitySet="AlertFollowers" />
+    </AssociationSet>
+    <AssociationSet Name="FK_AlertFollowers_Users" Association="SafeZoneDB_Quito_2026Model.FK_AlertFollowers_Users">
+      <End Role="Users" EntitySet="Users" />
+      <End Role="AlertFollowers" EntitySet="AlertFollowers" />
+    </AssociationSet>
+  </EntityContainer>
+  <ComplexType Name="sp_Alerts_Search_Result">
+    <Property Type="Int32" Name="AlertId" Nullable="false" />
+    <Property Type="String" Name="Title" Nullable="false" MaxLength="120" />
+    <Property Type="Byte" Name="Severity" Nullable="false" />
+    <Property Type="DateTime" Name="CreatedAt" Nullable="false" />
+    <Property Type="DateTime" Name="OccurredAt" Nullable="true" />
+    <Property Type="String" Name="CategoryName" Nullable="false" MaxLength="60" />
+    <Property Type="String" Name="StatusName" Nullable="false" MaxLength="40" />
+    <Property Type="String" Name="ParishName" Nullable="false" MaxLength="80" />
+    <Property Type="String" Name="Sector" Nullable="false" MaxLength="120" />
+  </ComplexType>
+  <ComplexType Name="sp_helpdiagramdefinition_Result">
+    <Property Type="Int32" Name="version" Nullable="true" />
+    <Property Type="Binary" Name="definition" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="sp_helpdiagrams_Result">
+    <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
+    <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
+    <Property Type="Int32" Name="OwnerID" Nullable="false" />
+  </ComplexType>
+  <ComplexType Name="sp_Stats_AlertsByMonth_Result">
+    <Property Type="DateTime" Name="MonthStart" Nullable="true" />
+    <Property Type="Int32" Name="Total" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="sp_Stats_Top5Parishes_Result">
+    <Property Type="String" Name="ParishName" Nullable="false" MaxLength="100" />
+    <Property Type="Int32" Name="Total" Nullable="true" />
+  </ComplexType>
+  <EntityType Name="AlertComments">
+    <Key>
+      <PropertyRef Name="CommentId" />
+    </Key>
+    <Property Name="CommentId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="AlertId" Type="Int32" Nullable="false" />
+    <Property Name="UserId" Type="Int32" Nullable="false" />
+    <Property Name="Comment" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
+    <NavigationProperty Name="Alerts" Relationship="SafeZoneDB_Quito_2026Model.FK_AlertComments_Alerts" FromRole="AlertComments" ToRole="Alerts" />
+    <NavigationProperty Name="Users" Relationship="SafeZoneDB_Quito_2026Model.FK_AlertComments_Users" FromRole="AlertComments" ToRole="Users" />
+  </EntityType>
+  <EntityType Name="AlertFollowers">
+    <Key>
+      <PropertyRef Name="AlertId" />
+      <PropertyRef Name="UserId" />
+    </Key>
+    <Property Name="AlertId" Type="Int32" Nullable="false" />
+    <Property Name="UserId" Type="Int32" Nullable="false" />
+    <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
+    <NavigationProperty Name="Alerts" Relationship="SafeZoneDB_Quito_2026Model.FK_AlertFollowers_Alerts" FromRole="AlertFollowers" ToRole="Alerts" />
+    <NavigationProperty Name="Users" Relationship="SafeZoneDB_Quito_2026Model.FK_AlertFollowers_Users" FromRole="AlertFollowers" ToRole="Users" />
+  </EntityType>
+  <EntityType Name="vw_AlertsFull">
+    <Key>
+      <PropertyRef Name="AlertId" />
+      <PropertyRef Name="Title" />
+      <PropertyRef Name="Description" />
+      <PropertyRef Name="Severity" />
+      <PropertyRef Name="CreatedAt" />
+      <PropertyRef Name="CategoryName" />
+      <PropertyRef Name="StatusName" />
+      <PropertyRef Name="ParishName" />
+      <PropertyRef Name="ParishType" />
+      <PropertyRef Name="Sector" />
+      <PropertyRef Name="ReportedBy" />
+    </Key>
+    <Property Name="AlertId" Type="Int32" Nullable="false" />
+    <Property Name="Title" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" Nullable="false" MaxLength="800" FixedLength="false" Unicode="true" />
+    <Property Name="Severity" Type="Byte" Nullable="false" />
+    <Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="7" />
+    <Property Name="OccurredAt" Type="DateTime" Precision="7" />
+    <Property Name="CategoryName" Type="String" Nullable="false" MaxLength="60" FixedLength="false" Unicode="true" />
+    <Property Name="StatusName" Type="String" Nullable="false" MaxLength="40" FixedLength="false" Unicode="true" />
+    <Property Name="ParishName" Type="String" Nullable="false" MaxLength="80" FixedLength="false" Unicode="true" />
+    <Property Name="ParishType" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Sector" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="true" />
+    <Property Name="Address" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="ReportedBy" Type="String" Nullable="false" MaxLength="120" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <Association Name="FK_AlertComments_Alerts">
+    <End Type="SafeZoneDB_Quito_2026Model.Alerts" Role="Alerts" Multiplicity="1" />
+    <End Type="SafeZoneDB_Quito_2026Model.AlertComments" Role="AlertComments" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Alerts">
+        <PropertyRef Name="AlertId" />
+      </Principal>
+      <Dependent Role="AlertComments">
+        <PropertyRef Name="AlertId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AlertComments_Users">
+    <End Type="SafeZoneDB_Quito_2026Model.Users" Role="Users" Multiplicity="1" />
+    <End Type="SafeZoneDB_Quito_2026Model.AlertComments" Role="AlertComments" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="UserId" />
+      </Principal>
+      <Dependent Role="AlertComments">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AlertFollowers_Alerts">
+    <End Type="SafeZoneDB_Quito_2026Model.Alerts" Role="Alerts" Multiplicity="1" />
+    <End Type="SafeZoneDB_Quito_2026Model.AlertFollowers" Role="AlertFollowers" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Alerts">
+        <PropertyRef Name="AlertId" />
+      </Principal>
+      <Dependent Role="AlertFollowers">
+        <PropertyRef Name="AlertId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_AlertFollowers_Users">
+    <End Type="SafeZoneDB_Quito_2026Model.Users" Role="Users" Multiplicity="1" />
+    <End Type="SafeZoneDB_Quito_2026Model.AlertFollowers" Role="AlertFollowers" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Users">
+        <PropertyRef Name="UserId" />
+      </Principal>
+      <Dependent Role="AlertFollowers">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

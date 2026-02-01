@@ -1,0 +1,52 @@
+@model SafeZone_Final_MVC.Controllers.LocationEditVM
+@{
+    ViewBag.Title = "Crear Ubicación";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-3">
+    <h2>Crear ubicación</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Parroquia</label>
+                        @Html.DropDownList("ParishId", (SelectList)ViewBag.ParishId, "Seleccione...", new { @class = "form-select" })
+                        @Html.ValidationMessageFor(m => m.ParishId, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Sector</label>
+                        @Html.TextBoxFor(m => m.Sector, new { @class = "form-control", placeholder = "Ej: Parque La Carolina" })
+                        @Html.ValidationMessageFor(m => m.Sector, "", new { @class = "text-danger" })
+                    </div>
+
+                    <div class="col-12">
+                        <label class="form-label">Dirección</label>
+                        @Html.TextBoxFor(m => m.Address, new { @class = "form-control", placeholder = "Ej: Av. de los Shyris" })
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Latitud</label>
+                        @Html.TextBoxFor(m => m.Latitude, new { @class = "form-control", placeholder = "-0.180653" })
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label">Longitud</label>
+                        @Html.TextBoxFor(m => m.Longitude, new { @class = "form-control", placeholder = "-78.467834" })
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer d-flex justify-content-end gap-2">
+                <a class="btn btn-outline-light" href="@Url.Action("Index","Locations")">Cancelar</a>
+                <button class="btn btn-primary" type="submit">Guardar</button>
+            </div>
+        </div>
+    }
+</div>

@@ -1,0 +1,205 @@
+﻿@model IEnumerable<SafeZone_Final_MVC.Models.Alerts>
+
+@{
+    ViewBag.Title = "Alertas";
+}
+
+<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+    <div>
+        <h2 class="sz-title"><i class="fa-solid fa-triangle-exclamation sz-icon"></i> Alertas</h2>
+        <p class="sz-subtitle">Listado comunitario de reportes registrados en SafeZone.</p>
+    </div>
+
+    <div>
+        <a class="btn btn-primary" href="@Url.Action("Create")" data-toggle="tooltip" title="Registrar una nueva alerta">
+            <i class="fa-solid fa-plus"></i> Crear nueva alerta
+        </a>
+    </div>
+</div>
+
+@if (TempData["Ok"] != null)
+{
+    <div class="alert alert-success">
+        <i class="fa-solid fa-circle-check"></i> @TempData["Ok"]
+    </div>
+}
+@if (TempData["Err"] != null)
+{
+    <div class="alert alert-danger">
+        <i class="fa-solid fa-triangle-exclamation"></i> @TempData["Err"]
+    </div>
+}
+
+<div class="sz-card" style="margin-top:12px;">
+    @using (Html.BeginForm("Index", "Alerts", FormMethod.Get))
+    {
+        <div class="row" style="margin-bottom:10px;">
+            <div class="col-md-4">
+                <label class="sz-muted"><i class="fa-solid fa-magnifying-glass"></i> Buscar</label>
+                <input type="text" name="q" value="@Request["q"]" class="form-control"
+                       placeholder="Ej: robo, parque..." data-toggle="tooltip" title="Busca por título o descripción" />
+            </div>
+
+            <div class="col-md-2">
+                <label class="sz-muted"><i class="fa-solid fa-tags"></i> Categoría</label>
+                @Html.DropDownList("categoryId", (SelectList)ViewBag.CategoryId, "Todas", new { @class = "form-control", data_toggle = "tooltip", title = "Filtrar por categoría" })
+            </div>
+
+            <div class="col-md-2">
+                <label class="sz-muted"><i class="fa-solid fa-traffic-light"></i> Estado</label>
+                @Html.DropDownList("statusId", (SelectList)ViewBag.StatusId, "Todos", new { @class = "form-control", data_toggle = "tooltip", title = "Filtrar por estado" })
+            </div>
+
+            <div class="col-md-2">
+                <label class="sz-muted"><i class="fa-solid fa-location-dot"></i> Ubicación</label>
+                @Html.DropDownList("locationId", (SelectList)ViewBag.LocationId, "Todas", new { @class = "form-control", data_toggle = "tooltip", title = "Filtrar por ubicación" })
+            </div>
+
+            <div class="col-md-2" style="padding-top:22px;">
+                <button class="btn btn-success" type="submit" style="width:100%;" data-toggle="tooltip" title="Aplicar filtros">
+                    <i class="fa-solid fa-filter"></i> Filtrar
+                </button>
+                <a class="btn btn-default" style="width:100%; margin-top:6px;" href="@Url.Action("Index")" data-toggle="tooltip" title="Quitar filtros y ver todo">
+                    <i class="fa-solid fa-eraser"></i> Limpiar
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+<div class="sz-card" style="margin-top:12px;">
+    <table class="table table-hover" style="margin-bottom:0;">
+        <thead>
+            <tr>
+                <th><i class="fa-solid fa-file-lines"></i> Título</th>
+                <th><i class="fa-solid fa-tags"></i> Categoría</th>
+                <th><i class="fa-solid fa-flag"></i> Estado</th>
+                <th><i class="fa-solid fa-location-dot"></i> Ubicación</th>
+                <th><i class="fa-solid fa-user"></i> Reportado por</th>
+                <th><i class="fa-solid fa-bolt"></i> Severidad</th>
+                <th><i class="fa-solid fa-calendar-days"></i> Fecha</th>
+                <th style="width:260px;"><i class="fa-solid fa-gears"></i> Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var item in Model)
+                {
+                    var category = (item.AlertCategories != null ? item.AlertCategories.CategoryName : "—");
+                    var status = (item.AlertStatuses != null ? item.AlertStatuses.StatusName : "—");
+                    var location = (item.Locations != null ? item.Locations.Sector : "—");
+                    var reported = (item.Users != null ? item.Users.FullName : "—");
+
+                    // Estado -> badge bootstrap
+                    var statusLower = (status ?? "").ToLower();
+                    var statusClass = "badge badge-secondary";
+                    var statusTip = "Estado actual de la alerta";
+                    if (statusLower.Contains("atendida")) { statusClass = "badge badge-success"; statusTip = "Alerta atendida"; }
+                    else if (statusLower.Contains("proceso") || statusLower.Contains("pend")) { statusClass = "badge badge-warning"; statusTip = "Alerta en proceso"; }
+
+                    // Severidad -> color + tooltip
+                    string sevIconClass;
+                    string sevBadgeClass;
+                    string sevTip;
+                    if (item.Severity >= 4)
+                    {
+                        sevIconClass = "sz-sev-high";
+                        sevBadgeClass = "sz-badge-sev-high";
+                        sevTip = "Severidad ALTA: requiere atención inmediata";
+                    }
+                    else if (item.Severity == 3)
+                    {
+                        sevIconClass = "sz-sev-med";
+                        sevBadgeClass = "sz-badge-sev-med";
+                        sevTip = "Severidad MEDIA: atención prioritaria";
+                    }
+                    else
+                    {
+                        sevIconClass = "sz-sev-low";
+                        sevBadgeClass = "sz-badge-sev-low";
+                        sevTip = "Severidad BAJA: seguimiento";
+                    }
+
+                    var desc = item.Description ?? "";
+                    var preview = (desc.Length > 70 ? desc.Substring(0, 70) + "..." : desc);
+
+                    <tr>
+                        <td>
+                            <div style="font-weight:700;">@item.Title</div>
+                            <div class="sz-muted">@preview</div>
+                        </td>
+
+                        <td>@category</td>
+
+                        <td>
+                            <span class="@statusClass" data-toggle="tooltip" title="@statusTip">
+                                <i class="fa-solid fa-flag"></i> @status
+                            </span>
+                        </td>
+
+                        <td>@location</td>
+
+                        <td>@reported</td>
+
+                        <td>
+                            <span class="badge @sevBadgeClass" data-toggle="tooltip" title="@sevTip">
+                                <i class="fa-solid fa-bolt @sevIconClass"></i> @item.Severity
+                            </span>
+                        </td>
+
+                        <td>@(item.OccurredAt.HasValue ? item.OccurredAt.Value.ToString("dd/MM/yyyy HH:mm") : "-")</td>
+
+
+                        <td class="sz-actions">
+                            <a class="btn btn-info btn-sm" href="@Url.Action("Details", new { id = item.AlertId })"
+                               data-toggle="tooltip" title="Ver detalle de la alerta">
+                                <i class="fa-solid fa-eye"></i> Ver
+                            </a>
+
+                            <a class="btn btn-warning btn-sm" href="@Url.Action("Edit", new { id = item.AlertId })"
+                               data-toggle="tooltip" title="Editar información de la alerta">
+                                <i class="fa-solid fa-pen"></i> Editar
+                            </a>
+
+                            <a class="btn btn-danger btn-sm" href="@Url.Action("Delete", new { id = item.AlertId })"
+                               data-toggle="tooltip" title="Eliminar la alerta">
+                                <i class="fa-solid fa-trash"></i> Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="8" class="text-center sz-muted">
+                        <i class="fa-regular fa-face-meh"></i> No hay alertas registradas.
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+<div class="sz-card" style="margin-top:12px;">
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+        <div>
+            <h4 style="margin-top:0; font-weight:800;">
+                <i class="fa-solid fa-chart-column"></i> Estadísticas SafeZone
+            </h4>
+            <div class="sz-muted">
+                Visualiza tendencia mensual y top ubicaciones para apoyar la toma de decisiones.
+            </div>
+        </div>
+
+        <div>
+            <a class="btn btn-info" href="@Url.Action("Index","Stats")" data-toggle="tooltip" title="Abrir gráficos y filtros">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver gráficos
+            </a>
+        </div>
+    </div>
+</div>
+<a class="btn btn-info btn-sm" href="@Url.Action("Index","Stats")">
+    <i class="bi bi-bar-chart-line me-1"></i> Ver gráficos
+</a>

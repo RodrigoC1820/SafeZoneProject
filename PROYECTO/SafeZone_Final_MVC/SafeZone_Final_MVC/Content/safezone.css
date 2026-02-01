@@ -1,0 +1,152 @@
+﻿/* ===== Base ===== */
+body {
+    background: #f6f7fb;
+    padding-top: 70px;
+    color: #212529;
+}
+
+.sz-navbar {
+    border: 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+
+.sz-container {
+    max-width: 1100px;
+}
+
+.sz-hr {
+    border-top: 1px solid #e9ecef;
+}
+
+.sz-footer {
+    padding-bottom: 18px;
+    color: #6c757d;
+}
+
+/* ===== Cards / Animación suave ===== */
+.sz-card {
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 10px 24px rgba(0,0,0,.05);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+    .sz-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 14px 32px rgba(0,0,0,.08);
+        border-color: #dfe3ea;
+    }
+
+.sz-title {
+    font-weight: 800;
+    margin: 0;
+}
+
+.sz-subtitle {
+    color: #6c757d;
+    margin-top: 6px;
+}
+
+/* ===== Tablas ===== */
+.table > thead > tr > th {
+    border-bottom: 1px solid #e9ecef;
+    color: #495057;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.table-hover tbody tr {
+    transition: background .15s ease;
+}
+
+    .table-hover tbody tr:hover {
+        background: #f8f9fb;
+    }
+
+/* ===== Botones / Animación ===== */
+.btn {
+    border-radius: 10px;
+    transition: transform .12s ease, filter .12s ease;
+}
+
+    .btn:hover {
+        transform: translateY(-1px);
+        filter: brightness(1.02);
+    }
+
+.sz-actions a {
+    margin-right: 6px;
+    margin-bottom: 6px;
+    display: inline-block;
+}
+
+/* ===== Badges ===== */
+.badge {
+    border-radius: 999px;
+    padding: .45rem .75rem;
+    font-size: 12px;
+    display: inline-flex;
+    gap: 6px;
+    align-items: center;
+}
+
+/* colores badge base (status) */
+.badge-success {
+    background: #18a957;
+}
+
+.badge-warning {
+    background: #f0ad4e;
+}
+
+.badge-danger {
+    background: #d9534f;
+}
+
+.badge-secondary {
+    background: #6c757d;
+}
+
+/* ===== Colores por SEVERIDAD (íconos + badge) ===== */
+.sz-sev-low {
+    color: #18a957;
+}
+/* verde */
+.sz-sev-med {
+    color: #f0ad4e;
+}
+/* amarillo */
+.sz-sev-high {
+    color: #d9534f;
+}
+/* rojo */
+
+.sz-badge-sev-low {
+    background: #e8f7ee;
+    color: #137a3f;
+    border: 1px solid #cdeedb;
+}
+
+.sz-badge-sev-med {
+    background: #fff6e5;
+    color: #8a5a00;
+    border: 1px solid #ffe2ad;
+}
+
+.sz-badge-sev-high {
+    background: #fdeaea;
+    color: #8b1e1e;
+    border: 1px solid #f7b9b9;
+}
+
+/* ===== Iconos suaves ===== */
+.sz-icon {
+    opacity: .95;
+}
+
+.sz-muted {
+    color: #6c757d;
+    font-size: 12px;
+}

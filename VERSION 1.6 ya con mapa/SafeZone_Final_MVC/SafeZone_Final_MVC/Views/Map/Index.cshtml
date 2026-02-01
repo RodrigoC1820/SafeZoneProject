@@ -1,0 +1,65 @@
+﻿@{
+    ViewBag.Title = "Mapa";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+<div class="container-fluid py-3">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="m-0">Mapa de ubicaciones</h2>
+        <a class="btn btn-outline-light" href="@Url.Action("Index","Locations")">
+            Volver a Ubicaciones
+        </a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-0">
+            <div id="map" style="height: 70vh; width: 100%; border-radius: .5rem;"></div>
+        </div>
+    </div>
+
+    <div class="text-muted small mt-2">
+        * Se muestran solo ubicaciones con Lat/Lng y activas.
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    (function () {
+        // Quito aprox
+        var map = L.map('map').setView([-0.180653, -78.467834], 12);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19
+        }).addTo(map);
+
+        fetch('@Url.Action("LocationsData","Map")', { headers: { 'Accept': 'application/json' } })
+            .then(r => r.json())
+            .then(items => {
+                if (!items || items.length === 0) {
+                    // si no hay puntos, no revienta
+                    return;
+                }
+
+                var bounds = [];
+                items.forEach(x => {
+                    var title = (x.parish || '') + " - " + (x.sector || '');
+                    var html = `
+                        <div style="min-width:220px">
+                            <div><b>${title}</b></div>
+                            <div class="text-muted">${x.address || '-'}</div>
+                            <div style="margin-top:8px;">
+                                <a href="/Locations/Edit/${x.id}">Editar ubicación</a>
+                            </div>
+                        </div>`;
+
+                    var m = L.marker([x.lat, x.lng]).addTo(map).bindPopup(html);
+                    bounds.push([x.lat, x.lng]);
+                });
+
+                if (bounds.length > 1) map.fitBounds(bounds, { padding: [30, 30] });
+            })
+            .catch(err => console.error(err));
+    })();
+</script>

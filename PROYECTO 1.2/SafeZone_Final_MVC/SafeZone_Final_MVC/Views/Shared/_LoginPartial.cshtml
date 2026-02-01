@@ -1,0 +1,64 @@
+@using Microsoft.AspNet.Identity
+
+@{
+    bool isAuth = Request.IsAuthenticated;
+    string roleText = "Invitado";
+
+    if (isAuth)
+    {
+        if (User.IsInRole("Admin")) { roleText = "Admin"; }
+        else if (User.IsInRole("Moderador")) { roleText = "Moderador"; }
+        else if (User.IsInRole("Ciudadano")) { roleText = "Ciudadano"; }
+        else { roleText = "Usuario"; }
+    }
+}
+
+<ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+
+    @if (isAuth)
+    {
+        <li class="nav-item">
+            <span class="badge rounded-pill text-bg-light border">
+                <i class="bi bi-person-badge"></i>
+                @roleText
+            </span>
+        </li>
+
+        <li class="nav-item">
+            <span class="nav-link small opacity-75">
+                <i class="bi bi-envelope"></i>
+                @User.Identity.GetUserName()
+            </span>
+        </li>
+
+        <li class="nav-item">
+            @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm", @class = "d-inline" }))
+            {
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-sm btn-outline-light">
+                    <i class="bi bi-box-arrow-right"></i> Salir
+                </button>
+            }
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <span class="badge rounded-pill text-bg-light border">
+                <i class="bi bi-person"></i> Invitado
+            </span>
+        </li>
+
+        <li class="nav-item">
+            <a class="btn btn-sm btn-outline-light" href="@Url.Action("Login","Account")">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </a>
+        </li>
+
+        <li class="nav-item">
+            <a class="btn btn-sm btn-light" href="@Url.Action("Register","Account")">
+                <i class="bi bi-person-plus"></i> Registro
+            </a>
+        </li>
+    }
+</ul>
